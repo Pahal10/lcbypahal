@@ -1,10 +1,15 @@
-export type PagePath = "/" | "/pricing" | "/register" | "/terms" | "/refund" | "/success" | "/verify" | "/offer" | "/auth/callback" | "/research";
+export type PagePath = "/" | "/pricing" | "/register" | "/terms" | "/refund" | "/success" | "/verify" | "/offer" | "/auth/callback" | "/research" | "/delete-account";
 
 export const PAGE_PATHS: PagePath[] = ["/", "/register", "/pricing", "/offer", "/verify", "/terms", "/refund", "/success", "/research"];
 
 type Meta = { title: string; description: string };
 
 export const PAGE_META: Record<PagePath, Record<"en" | "pt" | "es", Meta>> = {
+  "/delete-account": {
+    en: { title: "Delete your account — Let's Connect", description: "Permanently delete your Let's Connect account and the data we hold about you." },
+    pt: { title: "Excluir sua conta — Let's Connect", description: "Exclua permanentemente sua conta do Let's Connect e os dados que mantemos sobre você." },
+    es: { title: "Eliminar tu cuenta — Let's Connect", description: "Elimina de forma permanente tu cuenta de Let's Connect y los datos que tenemos sobre ti." },
+  },
   "/auth/callback": {
     en: { title: "Finishing sign-in — Let's Connect", description: "Complete your Let's Connect sign-in and choose your username." },
     pt: { title: "Concluindo o acesso — Let's Connect", description: "Conclua seu acesso ao Let's Connect e escolha seu nome de usuário." },

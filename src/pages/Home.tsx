@@ -498,6 +498,7 @@ function Footer() {
               <a href="https://www.termsfeed.com/live/c439c7ce-dbd4-4336-88aa-f89cce03625a" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">{t("Privacy policy")}</a>
               <LLink to="/terms" className="hover:text-foreground transition-colors">{t("Terms of service")}</LLink>
               <LLink to="/refund" className="hover:text-foreground transition-colors">{t("Refund policy")}</LLink>
+              <a href="/delete-account" className="hover:text-foreground transition-colors">{t("Delete account")}</a>
               <button type="button" onClick={() => setContactOpen(true)} className="text-left hover:text-foreground transition-colors">{t("Contact us")}</button>
             </div>
           </div>
