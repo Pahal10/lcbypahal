@@ -22,7 +22,7 @@ function AppleIcon() {
   );
 }
 
-export function SocialAuthButtons() {
+export function SocialAuthButtons({ redirectPath = "/auth/callback", onBeforeRedirect }: { redirectPath?: string; onBeforeRedirect?: () => void } = {}) {
   const t = useT();
   const lang = useLang();
   const [pending, setPending] = useState<"google" | "apple" | null>(null);
@@ -33,9 +33,11 @@ export function SocialAuthButtons() {
     setPending(provider);
     try {
       const supabase = await getBrowserSupabase();
+      onBeforeRedirect?.();
+      const suffix = redirectPath === "/auth/callback" && lang !== "en" ? `?lang=${lang}` : "";
       const { error: err } = await supabase.auth.signInWithOAuth({
         provider,
-        options: { redirectTo: `${window.location.origin}/auth/callback${lang === "en" ? "" : `?lang=${lang}`}` },
+        options: { redirectTo: `${window.location.origin}${redirectPath}${suffix}` },
       });
       if (err) throw err;
     } catch (e: any) {

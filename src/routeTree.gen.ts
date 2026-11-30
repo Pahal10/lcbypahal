@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as GoRouteImport } from './routes/go'
 import { Route as OfferRouteImport } from './routes/offer'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -48,6 +49,11 @@ import { Route as ApiPublicWebhooksLemonsqueezyRouteImport } from './routes/api/
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoRoute = GoRouteImport.update({
@@ -224,6 +230,7 @@ const ApiPublicWebhooksLemonsqueezyRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/go': typeof GoRouteWithChildren
   '/offer': typeof OfferRoute
   '/pricing': typeof PricingRoute
@@ -261,6 +268,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/go': typeof GoRouteWithChildren
   '/offer': typeof OfferRoute
   '/pricing': typeof PricingRoute
@@ -299,6 +307,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/go': typeof GoRouteWithChildren
   '/offer': typeof OfferRoute
   '/pricing': typeof PricingRoute
@@ -338,6 +347,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/delete-account'
     | '/go'
     | '/offer'
     | '/pricing'
@@ -375,6 +385,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/delete-account'
     | '/go'
     | '/offer'
     | '/pricing'
@@ -412,6 +423,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/delete-account'
     | '/go'
     | '/offer'
     | '/pricing'
@@ -450,6 +462,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   GoRoute: typeof GoRouteWithChildren
   OfferRoute: typeof OfferRoute
   PricingRoute: typeof PricingRoute
@@ -491,6 +504,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/go': {
@@ -748,6 +768,7 @@ const GoRouteWithChildren = GoRoute._addFileChildren(GoRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   GoRoute: GoRouteWithChildren,
   OfferRoute: OfferRoute,
   PricingRoute: PricingRoute,
