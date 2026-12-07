@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try Let's Connect in 60 seconds</title>
+<meta name="description" content="Answer a few quick questions and feel how Let's Connect helps you start conversations, save awkward moments, and turn acquaintances into friends.">
+<meta name="theme-color" content="#0f2a1d">
+<link rel="canonical" href="https://lcletsconnect.com/onboard">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f2a1d; --bg2:#143525; --ink:#f3efe6; --muted:#a9b9ae; --line:rgba(243,239,230,.14);
+    --card:rgba(255,255,255,.06); --mint:#b9f0c8; --gold:#f2c879; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{min-height:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif; color:var(--ink); background:var(--bg);
+    background-image:
+      radial-gradient(60% 40% at 15% 0%, rgba(120,220,160,.18), transparent 70%),
+      radial-gradient(50% 40% at 90% 10%, rgba(242,200,121,.12), transparent 70%),
+      radial-gradient(70% 50% at 50% 100%, rgba(80,170,130,.16), transparent 70%);
+    background-attachment:fixed; -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:16px 20px calc(32px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px}
+  .logo{font-family:Fraunces,serif;font-size:22px;color:var(--ink);text-decoration:none}
+  .logo em{color:var(--mint)}
+  .skip{font-size:13px;color:var(--muted);text-decoration:none}
+  .skip:hover{color:var(--ink)}
+  .progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .5s ease}
+  .topbar{display:flex;align-items:center;gap:10px;height:40px;margin-top:8px}
+  .back{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:6px 4px;visibility:hidden}
+  .back.on{visibility:visible}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 0 16px}
+  .screen{animation:in .45s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+  h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(26px,6vw,34px);line-height:1.18;margin-bottom:22px}
+  h1 em{color:var(--mint);font-style:italic}
+  p.sub{color:var(--muted);margin:-8px 0 22px}
+  .opts{display:grid;gap:10px}
+  .opt{
+    width:100%;text-align:left;padding:16px 18px;min-height:56px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;transition:.15s;
+  }
+  .opt:hover{border-color:rgba(185,240,200,.5);background:rgba(185,240,200,.08)}
+  .opt:active{transform:scale(.99)}
+  .opt.sel{border-color:var(--mint);background:rgba(185,240,200,.16)}
+  .opts.locked .opt{pointer-events:none;opacity:.55}
+  .opts.locked .opt.sel{opacity:1}
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:20px;
+    padding:0 22px;border-radius:999px;border:0;background:var(--mint);color:#0b2016;font:inherit;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:.15s;
+  }
+  .cta:hover{filter:brightness(1.06)}
+  .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  /* app-style card */
+  .phone{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border-radius:26px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .phone .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#0b2016;background:var(--gold);padding:4px 10px;border-radius:999px;margin-bottom:12px;font-weight:600}
+  .phone h3{font-family:Fraunces,serif;font-weight:500;font-size:20px;margin-bottom:6px}
+  .phone .block{padding:14px;border-radius:14px;background:rgba(0,0,0,.18);margin-top:12px}
+  .phone .block small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .phone .block p{font-size:15px}
+  .foot{margin-top:14px;font-size:14px;color:var(--mint);text-align:center}
+  .after{color:var(--muted);font-size:14px;text-align:center;margin-top:14px}
+  /* chat */
+  .chat{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;min-height:120px}
+  .bubble{max-width:82%;padding:11px 15px;border-radius:18px;font-size:15px;animation:in .3s ease both}
+  .bubble.them{background:rgba(255,255,255,.1);align-self:flex-start;border-bottom-left-radius:5px}
+  .bubble.me{background:var(--mint);color:#0b2016;align-self:flex-end;border-bottom-right-radius:5px}
+  .bubble.line{background:rgba(242,200,121,.16);border:1px solid rgba(242,200,121,.4);align-self:stretch;max-width:100%;border-radius:14px}
+  .who{font-size:11px;color:var(--muted);margin:0 6px}
+  .typing{display:inline-flex;gap:4px;padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+  .note{align-self:center;font-size:13px;color:var(--muted);font-style:italic;padding:6px 0;animation:in .4s ease both}
+  .stuck{width:100%;min-height:64px;border-radius:18px;border:0;background:var(--gold);color:#2a1d00;font:inherit;font-weight:600;font-size:18px;cursor:pointer;animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,200,121,.5)}70%{box-shadow:0 0 0 16px rgba(242,200,121,0)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0)}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{flex:1 1 auto;padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;position:relative}
+  .chip.sug{border-color:var(--gold)}
+  .chip.sel{background:rgba(242,200,121,.2);border-color:var(--gold)}
+  /* path */
+  .path{display:flex;align-items:flex-start;justify-content:space-between;margin:16px 0 4px;position:relative}
+  .path:before{content:"";position:absolute;left:8%;right:8%;top:11px;height:2px;background:var(--line)}
+  .node{position:relative;text-align:center;flex:1;font-size:12px;color:var(--muted)}
+  .node b{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 6px;background:var(--bg2);border:2px solid var(--line)}
+  .node.done b{background:var(--mint);border-color:var(--mint)}
+  .node.now b{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(242,200,121,.2)}
+  .node.now,.node.done{color:var(--ink)}
+  /* final */
+  .locked-grid{display:grid;gap:10px;margin:18px 0}
+  .lock{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px dashed rgba(243,239,230,.25);background:rgba(255,255,255,.03)}
+  .lock span.ic{font-size:20px;filter:grayscale(.3)}
+  .lock b{display:block;font-weight:600;font-size:15px}
+  .lock small{color:var(--muted);font-size:13px}
+  .summary{list-style:none;padding:0;display:grid;gap:8px;margin:0 0 6px}
+  .summary li{padding:12px 14px;border-radius:12px;background:var(--card);font-size:14px;color:var(--muted)}
+  .summary li strong{color:var(--ink);font-weight:600}
+  .stores{display:grid;gap:10px;margin-top:6px}
+  .qrs{display:none;gap:18px;justify-content:center;margin-top:20px}
+  .qrs figure{text-align:center;font-size:12px;color:var(--muted)}
+  .qrs img{width:104px;height:104px;border-radius:12px;background:#fff;padding:6px;display:block;margin:0 auto 6px}
+  .proof{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+  .proof b{color:var(--mint)}
+  @media (min-width:760px) and (hover:hover){.qrs{display:flex}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/">Let's <em>Connect</em></a>
+    <a class="skip" href="/#download" data-track="skip_to_download">Skip to download</a>
+  </header>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <div class="topbar"><button class="back" id="back" type="button">&larr; Back</button></div>
+  <main id="stage" aria-live="polite"></main>
+</div>
+
+<script>
+(function(){
+  /* ---------- config ---------- */
+  var IOS_ID = "6792295616";
+  var ANDROID_PKG = "com.pahal.lc";
+  var QR_IOS = "https://lcletsconnect.com/assets/qr-ios-BJZ0LOHC.png";
+  var QR_ANDROID = "https://lcletsconnect.com/assets/qr-android-DZStRBsc.png";
+
+  /* ---------- analytics (plugs into whatever you already use) ---------- */
+  function track(name, props){
+    props = props || {};
+    try{
+      if (window.plausible) window.plausible(name, {props: props});
+      if (window.posthog && window.posthog.capture) window.posthog.capture(name, props);
+      if (window.gtag) window.gtag("event", name, props);
+      if (window.dataLayer && !window.gtag) window.dataLayer.push(Object.assign({event:name}, props));
+    }catch(e){}
+    if (location.hostname === "localhost" || location.protocol === "file:") console.log("[track]", name, props);
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-track]");
+    if (t) track(t.getAttribute("data-track"));
+  });
+
+  /* ---------- content ---------- */
+  var PLACES = [
+    {k:"work",   label:"At work or school",         opener:"“Hey, I don’t think we’ve properly met. I’m [your name]. What are you working on lately?”"},
+    {k:"cafe",   label:"At a café or gym",          opener:"“I keep seeing people get that. Is it as good as it looks?”"},
+    {k:"party",  label:"At a party or event",       opener:"“So how do you know the host?”"},
+    {k:"online", label:"Online, then in person",    opener:"“We’ve been chatting online for a while. It’s nice to finally say hi in person.”"}
+  ];
+  var BLOCKERS = [
+    {k:"words",  label:"I didn’t know what to say",            reframe:"You don’t need a clever line. One small, honest observation is enough. Most people are relieved when someone else goes first."},
+    {k:"weird",  label:"What if they think it’s weird?",       reframe:"Most people feel a small lift when someone says hi. You’re not interrupting. You’re giving them a nice moment."},
+    {k:"rehearse",label:"I rehearsed it so long the moment passed", reframe:"A good-enough line said in the next five seconds beats a perfect one never said. Pick the easy one and go."},
+    {k:"froze",  label:"I just froze",                         reframe:"Freezing is your body treating “hi” like a threat. Breathe out slowly, then say one simple sentence. It gets easier right after."}
+  ];
+  var SAM_REPLY = [
+    {k:"same",  label:"Oh, same.",                       sam:"Yeah."},
+    {k:"deeper",label:"What’s been the hardest part?",   sam:"Honestly? Just a lot at once."},
+    {k:"anyway",label:"Haha yeah. Anyway…",              sam:"Ha. Yeah."}
+  ];
+  var STALL = [
+    {k:"ask",   label:"Ask another question",        fix:"deeper"},
+    {k:"share", label:"Share something about yourself", fix:"fill"},
+    {k:"exit",  label:"Look for a way out",          fix:"exit"}
+  ];
+  var FIXES = {
+    fill:  {label:"Fill the silence",  line:"“Totally random, but do you have any plans this weekend, or is it a recovery weekend?”"},
+    deeper:{label:"Go deeper",         line:{
+              same:"“Same how? Is it work stuff, or more everything-at-once?”",
+              deeper:"“A lot at once, like work and life both? I’m curious what’s weighing most.”",
+              anyway:"“Sorry, I rushed past that. What actually made it such a long week?”"}},
+    exit:  {label:"Exit gracefully",   line:"“I’m going to grab a refill, but I really enjoyed this. Let’s pick it up next time.”"}
+  };
+  var RELS = [
+    {k:"coworker", label:"Coworker",            noun:"coworker",          hello:"Ask what they’re working on that they actually enjoy."},
+    {k:"neighbor", label:"Neighbor",            noun:"neighbor",          hello:"Ask what they like most about the neighborhood."},
+    {k:"fof",      label:"Friend of a friend",  noun:"friend of a friend",hello:"Ask how they and your mutual friend first met."},
+    {k:"class",    label:"Someone from a class or club", noun:"classmate", hello:"Ask what made them join in the first place."}
+  ];
+  var STAGES = [
+    {k:"hi",     label:"We say hi",                          idx:0},
+    {k:"chat",   label:"We’ve chatted a few times",          idx:1},
+    {k:"real",   label:"We’ve talked about real things",    idx:2},
+    {k:"follow", label:"We follow each other but never talk",idx:0}
+  ];
+  var PATH = ["Hello","Chat","Real talk","Friend"];
+
+  function nextStep(rel, stage){
+    if (stage.k === "hi")     return "Ask one real question instead of “how are you?” " + rel.hello;
+    if (stage.k === "follow") return "Reply to something they posted with a genuine question. That turns a follow into a first chat.";
+    if (stage.k === "chat")   return "Ask about something they mentioned last time. It shows you listened.";
+    return "Suggest something low-pressure: a coffee, a walk, or something you both mentioned.";
+  }
+
+  /* ---------- state ---------- */
+  var S = {place:null, blocker:null, sam:null, stall:null, rel:null, stage:null, fixesTried:[]};
+  var step = 0;
+
+  var $stage = document.getElementById("stage");
+  var $bar = document.getElementById("bar");
+  var $back = document.getElementById("back");
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  function choice(el, cfg){
+    el.innerHTML = '<div class="screen"><p class="eyebrow">'+cfg.round+'</p><h1>'+cfg.prompt+'</h1>'+
+      '<div class="opts">'+cfg.opts.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'">'+o.label+'</button>'}).join("")+'</div></div>';
+    var box = el.querySelector(".opts");
+    el.querySelectorAll(".opt").forEach(function(b){
+      b.onclick = function(){
+        if (box.classList.contains("locked")) return;
+        box.classList.add("locked"); b.classList.add("sel");
+        var o = cfg.opts[+b.dataset.i];
+        track("demo_answer", {question:cfg.id, answer:o.k});
+        setTimeout(function(){cfg.onPick(o)}, 260);
+      };
+    });
+  }
+
+  function cta(label, handler, ghost){
+    var b = document.createElement("button");
+    b.type="button"; b.className="cta"+(ghost?" ghost":""); b.textContent=label; b.onclick=handler; return b;
+  }
+
+  /* ---------- screens ---------- */
+  var SCREENS = [
+    /* 0 intro */
+    function(el){
+      el.innerHTML = '<div class="screen"><p class="eyebrow">A 60-second demo</p>'+
+        '<h1>Feel what it’s like to <em>start the conversation</em> without the dread.</h1>'+
+        '<p class="sub">Three quick rounds. No typing, no sign-up. Just tap.</p></div>';
+      el.firstChild.appendChild(cta("Start the demo →", function(){track("demo_start"); go(1)}));
+    },
+    /* 1 R1 Q1 */
+    function(el){ choice(el,{id:"r1q1",round:"Round 1 of 3 · Calming social nerves",
+      prompt:"Think of the last time you wanted to talk to someone but didn’t. <em>Where was it?</em>",
+      opts:PLACES,onPick:function(o){S.place=o;go(2)}}); },
+    /* 2 R1 Q2 */
+    function(el){ choice(el,{id:"r1q2",round:"Round 1 of 3 · Calming social nerves",
+      prompt:"What stopped you?",opts:BLOCKERS,onPick:function(o){S.blocker=o;go(3)}}); },
+    /* 3 R1 reveal */
+    function(el){
+      el.innerHTML = '<div class="screen"><p class="eyebrow">Here’s what the app would send you</p>'+
+        '<div class="phone"><span class="tag">Today’s nudge</span><h3>Take one breath. Then say hi.</h3>'+
+        '<div class="block"><small>A kinder way to see it</small><p>'+esc(S.blocker.reframe)+'</p></div>'+
+        '<div class="block"><small>Easy opener · '+esc(S.place.label.toLowerCase())+'</small><p>'+S.place.opener+'</p></div></div>'+
+        '<p class="foot">This is what a daily nudge feels like.</p></div>';
+      el.firstChild.appendChild(cta("Next: when the chat stalls →", function(){go(4)}));
+    },
+    /* 4 R2 chat sim */
+    function(el){
+      el.innerHTML = '<div class="screen"><p class="eyebrow">Round 2 of 3 · Quick conversation save</p>'+
+        '<h1 id="ct">Sam just said something. <em>Reply like you would in real life.</em></h1>'+
+        '<div class="chat" id="chat"></div><div id="copts"></div></div>';
+      var chat = el.querySelector("#chat"), copts = el.querySelector("#copts"), ct = el.querySelector("#ct");
+      function bubble(who, text){
+        var d = document.createElement("div"); d.className="bubble "+who; d.textContent=text; chat.appendChild(d); return d;
+      }
+      function typing(){
+        var d = document.createElement("div"); d.className="bubble them typing"; d.innerHTML="<i></i><i></i><i></i>"; chat.appendChild(d); return d;
+      }
+      function opts(list, cb){
+        copts.innerHTML = '<div class="opts">'+list.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'">'+o.label+'</button>'}).join("")+'</div>';
+        var box = copts.firstChild;
+        copts.querySelectorAll(".opt").forEach(function(b){
+          b.onclick = function(){
+            if (box.classList.contains("locked")) return;
+            box.classList.add("locked"); b.classList.add("sel");
+            var o = list[+b.dataset.i]; setTimeout(function(){cb(o)}, 220);
+          };
+        });
+      }
+      bubble("them","Yeah, it’s been a long week, honestly.");
+      opts(SAM_REPLY, function(o){
+        S.sam = o; track("demo_answer",{question:"r2q1",answer:o.k});
+        copts.innerHTML=""; bubble("me",o.label);
+        var t = typing();
+        setTimeout(function(){
+          t.remove(); bubble("them", o.sam);
+          setTimeout(function(){
+            var n = document.createElement("div"); n.className="note"; n.textContent="…Sam goes quiet. Three seconds feel like thirty."; chat.appendChild(n);
+            ct.innerHTML = "What do you <em>do?</em>";
+            opts(STALL, function(s){
+              S.stall = s; track("demo_answer",{question:"r2q2",answer:s.k}); go(5);
+            });
+          }, 700);
+        }, 1000);
+      });
+    },
+    /* 5 R2 reveal */
+    function(el){
+      el.innerHTML = '<div class="screen"><p class="eyebrow">What if you had a way out of that moment?</p>'+
+        '<div class="phone"><span class="tag">Quick save</span><h3>Stuck mid-conversation?</h3>'+
+        '<p style="color:var(--muted);font-size:14px;margin-bottom:14px">Tap once, get a line. Works while you’re still talking.</p>'+
+        '<button type="button" class="stuck" id="stuck">I’m stuck</button>'+
+        '<div id="fixes"></div></div>'+
+        '<p class="foot">Tap once, get a line.</p><div id="next"></div></div>';
+      var fixes = el.querySelector("#fixes"), next = el.querySelector("#next");
+      el.querySelector("#stuck").onclick = function(){
+        track("demo_stuck_tap");
+        this.style.animation="none";
+        var sug = S.stall.fix;
+        fixes.innerHTML = '<div class="chips">'+["fill","deeper","exit"].map(function(k){
+          return '<button type="button" class="chip'+(k===sug?" sug":"")+'" data-k="'+k+'">'+FIXES[k].label+(k===sug?" ★":"")+'</button>';
+        }).join("")+'</div><div id="line"></div>';
+        fixes.querySelectorAll(".chip").forEach(function(c){
+          c.onclick = function(){
+            var k = c.dataset.k;
+            fixes.querySelectorAll(".chip").forEach(function(x){x.classList.remove("sel")}); c.classList.add("sel");
+            var line = k==="deeper" ? FIXES.deeper.line[S.sam.k] : FIXES[k].line;
+            fixes.querySelector("#line").innerHTML = '<div class="bubble line" style="margin-top:12px">'+line+'</div>';
+            track("demo_fix_tap",{fix:k});
+            if (S.fixesTried.indexOf(k)<0) S.fixesTried.push(k);
+            if (!next.firstChild) next.appendChild(cta("Next: turning acquaintances into friends →", function(){go(6)}));
+          };
+        });
+      };
+    },
+    /* 6 R3 Q1 */
+    function(el){ choice(el,{id:"r3q1",round:"Round 3 of 3 · Progress beyond small talk",
+      prompt:"Think of someone you know a little but would like to know better. <em>How do you know them?</em>",
+      opts:RELS,onPick:function(o){S.rel=o;go(7)}}); },
+    /* 7 R3 Q2 */
+    function(el){ choice(el,{id:"r3q2",round:"Round 3 of 3 · Progress beyond small talk",
+      prompt:"Where are things with them right now?",opts:STAGES,onPick:function(o){S.stage=o;go(8)}}); },
+    /* 8 R3 reveal */
+    function(el){
+      var nodes = PATH.map(function(p,i){
+        var cls = i<S.stage.idx ? "done" : (i===S.stage.idx ? "now" : "");
+        return '<div class="node '+cls+'"><b></b>'+p+'</div>';
+      }).join("");
+      el.innerHTML = '<div class="screen"><p class="eyebrow">Here’s how the app tracks it for you</p>'+
+        '<div class="phone"><span class="tag">Your people</span><h3>Your '+esc(S.rel.noun)+'</h3>'+
+        '<div class="path">'+nodes+'</div>'+
+        '<div class="block"><small>Suggested next step</small><p>'+esc(nextStep(S.rel,S.stage))+'</p></div></div>'+
+        '<p class="foot">Let’s Connect remembers this for you.</p></div>';
+      el.firstChild.appendChild(cta("See what you just felt →", function(){go(9)}));
+    },
+    /* 9 final */
+    function(el){
+      var ref = "demo_" + [S.place.k,S.blocker.k,S.sam.k,S.stall.k,S.rel.k,S.stage.k].join("-");
+      var ios = "https://apps.apple.com/app/lc-lets-connect/id"+IOS_ID+"?ct=onboard_demo&pt="+"";
+      ios = "https://apps.apple.com/app/lc-lets-connect/id"+IOS_ID+"?ct="+encodeURIComponent("onboard_demo");
+      var android = "https://play.google.com/store/apps/details?id="+ANDROID_PKG+"&referrer="+
+        encodeURIComponent("utm_source=website&utm_medium=onboard_demo&utm_content="+ref);
+      el.innerHTML = '<div class="screen"><p class="eyebrow">You just tried it</p>'+
+        '<h1>You’ve felt a calming nudge, a conversation save, and a <em>connection plan.</em></h1>'+
+        '<ul class="summary">'+
+          '<li><strong>Your blocker:</strong> “'+esc(S.blocker.label)+'” → the app sends a nudge before you approach.</li>'+
+          '<li><strong>Your stall move:</strong> '+esc(S.stall.label.toLowerCase())+' → one tap, one line.</li>'+
+          '<li><strong>Your '+esc(S.rel.noun)+':</strong> tracked from “'+PATH[S.stage.idx]+'” toward “Friend.”</li>'+
+        '</ul>'+
+        '<p class="eyebrow" style="margin-top:22px">Waiting for you in the app</p>'+
+        '<div class="locked-grid">'+
+          '<div class="lock"><span class="ic">🔒</span><div><b>Real-world activities</b><small>Hands-on missions to try with strangers, with help from the app.</small></div></div>'+
+          '<div class="lock"><span class="ic">🔒</span><div><b>Conversation Gym</b><small>Build your social muscle anytime, anywhere.</small></div></div>'+
+          '<div class="lock"><span class="ic">🔒</span><div><b>Your daily nudge</b><small>A small push, tuned to what stops you.</small></div></div>'+
+        '</div>'+
+        '<div class="stores">'+
+          '<a class="cta" data-track="cta_ios" href="'+ios+'">Continue in the app · iPhone</a>'+
+          '<a class="cta ghost" data-track="cta_android" href="'+android+'">Continue in the app · Android</a>'+
+        '</div>'+
+        '<div class="qrs">'+
+          '<figure><img src="'+QR_IOS+'" alt="QR code for iPhone" onerror="this.parentNode.style.display=\'none\'">iPhone &amp; iPad</figure>'+
+          '<figure><img src="'+QR_ANDROID+'" alt="QR code for Android" onerror="this.parentNode.style.display=\'none\'">Android</figure>'+
+        '</div>'+
+        '<p class="proof"><b>89%</b> of the time, users said they felt less lonely after doing a suggested task.</p></div>';
+      track("demo_complete",{profile:ref});
+    }
+  ];
+
+  /* ---------- engine ---------- */
+  function render(){
+    SCREENS[step]($stage);
+    $bar.style.width = Math.round(step/(SCREENS.length-1)*100)+"%";
+    $back.classList.toggle("on", step>0 && step<SCREENS.length-1);
+    window.scrollTo({top:0});
+  }
+  function go(i){ step=i; track("demo_step",{step:i}); render(); }
+  $back.onclick = function(){ if(step>0) { step = step===5 ? 4 : step-1; render(); } };
+  render();
+})();
+</script>
+</body>
+</html>
