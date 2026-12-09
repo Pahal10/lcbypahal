@@ -52,6 +52,12 @@ export function useT() {
   return useCallback((s: string) => translate(lang, s), [lang]);
 }
 
+/** Where "Get started" goes: the interactive demo is English-only for now, so other locales keep the download section. */
+export function useGetStartedHref(): string {
+  const lang = useLang();
+  return lang === "en" ? "/onboard" : "/#download";
+}
+
 export function useLocalePath() {
   const lang = useLang();
   return useCallback((p: string) => localePath(lang, p), [lang]);

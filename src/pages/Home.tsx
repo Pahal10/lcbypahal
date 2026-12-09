@@ -13,7 +13,7 @@ import { androidUrl, iosUrl } from "@/lib/store-links";
 import { fireSideConfetti } from "@/lib/confetti";
 import { Sparkles, MessageCircleHeart, ArrowRight, Heart, Leaf, Utensils, TrendingDown, MapPin, UserMinus, Users, Coffee, Gamepad2, Lightbulb, Mail, ShieldCheck, Gift, CheckCircle2, Instagram, MessageCircle, Smartphone, Ticket, Coins, Banknote, BadgeCheck, HandHeart, ChevronDown } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { LLink, LangSwitcher, useT } from "@/lib/i18n";
+import { LLink, LangSwitcher, useGetStartedHref, useT } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 const logoAsset = { url: logoPng };
 const loyaltySteps = { url: loyaltyPng };
@@ -71,6 +71,7 @@ export function HomePage() {
 
 function Nav({ dark = false }: { dark?: boolean }) {
   const t = useT();
+  const getStartedHref = useGetStartedHref();
   return (
     <header className="absolute top-0 inset-x-0 z-30">
       <nav className="mx-auto max-w-7xl px-6 lg:px-10 py-6 flex flex-wrap gap-y-3 items-center justify-between">
@@ -88,7 +89,7 @@ function Nav({ dark = false }: { dark?: boolean }) {
         <div className="flex items-center gap-3 sm:gap-5">
           <LangSwitcher className={dark ? "text-white/80" : "text-foreground/80"} />
           <a
-            href="/#download"
+            href={getStartedHref}
             className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium shadow-[var(--shadow-soft)] hover:opacity-95 transition"
           >
             {t("Get started")} <ArrowRight className="h-4 w-4" />
