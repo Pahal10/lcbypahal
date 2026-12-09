@@ -3,389 +3,692 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Try Let's Connect in 60 seconds</title>
-<meta name="description" content="Answer a few quick questions and feel how Let's Connect helps you start conversations, save awkward moments, and turn acquaintances into friends.">
-<meta name="theme-color" content="#0f2a1d">
+<title>Survive 3 awkward moments | Let's Connect</title>
+<meta name="description" content="A 60-second tap game: three awkward moments, three real screens from the Let's Connect app. Then continue in the app.">
+<meta name="theme-color" content="#FFD84D">
 <link rel="canonical" href="https://lcletsconnect.com/onboard">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0f2a1d; --bg2:#143525; --ink:#f3efe6; --muted:#a9b9ae; --line:rgba(243,239,230,.14);
-    --card:rgba(255,255,255,.06); --mint:#b9f0c8; --gold:#f2c879; --radius:18px;
+    --ink:#14231B; --paper:#FFFBF0; --mint:#B8F4CE; --butter:#FFD84D; --coral:#FF8A73;
+    --lilac:#B7A6FF; --sky:#8EC9FF; --pink:#FF9EC7; --emerald:#2BC36A;
+    --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+    --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+    --app:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
   }
+  body[data-theme=intro]{--bg:#FFD84D;--b1:#FF8A73;--b2:#B8F4CE;--b3:#B7A6FF}
+  body[data-theme=r1]{--bg:#B8F4CE;--b1:#FFD84D;--b2:#8EC9FF;--b3:#FF9EC7}
+  body[data-theme=r2]{--bg:#FF8A73;--b1:#FFD84D;--b2:#B7A6FF;--b3:#FFD0C4}
+  body[data-theme=r3]{--bg:#B7A6FF;--b1:#B8F4CE;--b2:#FF9EC7;--b3:#FFD84D}
+  body[data-theme=end]{--bg:#2BC36A;--b1:#FFD84D;--b2:#B8F4CE;--b3:#FF8A73}
+
   *{box-sizing:border-box;margin:0}
-  html,body{min-height:100%}
+  html{-webkit-text-size-adjust:100%}
   body{
-    font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif; color:var(--ink); background:var(--bg);
-    background-image:
-      radial-gradient(60% 40% at 15% 0%, rgba(120,220,160,.18), transparent 70%),
-      radial-gradient(50% 40% at 90% 10%, rgba(242,200,121,.12), transparent 70%),
-      radial-gradient(70% 50% at 50% 100%, rgba(80,170,130,.16), transparent 70%);
-    background-attachment:fixed; -webkit-font-smoothing:antialiased; line-height:1.5;
+    min-height:100dvh;font-family:var(--display);color:var(--ink);background:var(--bg);
+    transition:background-color .9s ease;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    font-variation-settings:"wdth" 92;
   }
-  .wrap{max-width:560px;margin:0 auto;padding:16px 20px calc(32px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
-  header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px}
-  .logo{font-family:Fraunces,serif;font-size:22px;color:var(--ink);text-decoration:none}
-  .logo em{color:var(--mint)}
-  .skip{font-size:13px;color:var(--muted);text-decoration:none}
-  .skip:hover{color:var(--ink)}
-  .progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
-  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .5s ease}
-  .topbar{display:flex;align-items:center;gap:10px;height:40px;margin-top:8px}
-  .back{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:6px 4px;visibility:hidden}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px #fff}
+
+  /* ---------- the world behind everything ---------- */
+  .world{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .blob{position:absolute;transition:background-color .9s ease;animation:morph 24s ease-in-out infinite}
+  .blob.a{width:74vmax;height:66vmax;left:-26vmax;top:-26vmax;background:var(--b1)}
+  .blob.b{width:64vmax;height:58vmax;right:-26vmax;bottom:-28vmax;background:var(--b2);animation-delay:-8s}
+  .blob.c{width:30vmax;height:30vmax;right:-8vmax;top:34%;background:var(--b3);animation-delay:-15s}
+  @keyframes morph{
+    0%,100%{border-radius:58% 42% 55% 45%/48% 60% 40% 52%;transform:translate(0,0) rotate(0)}
+    50%{border-radius:40% 60% 38% 62%/60% 42% 58% 40%;transform:translate(3vmax,2vmax) rotate(16deg)}
+  }
+  .grain{position:absolute;inset:0;opacity:.2;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .spark{position:absolute;width:26px;height:26px;animation:tw 3.4s ease-in-out infinite}
+  .spark:nth-of-type(1){left:7%;top:20%}.spark:nth-of-type(2){right:9%;top:12%;animation-delay:-1s;width:20px;height:20px}
+  .spark:nth-of-type(3){left:12%;bottom:16%;animation-delay:-2s;width:18px;height:18px}
+  .spark:nth-of-type(4){right:14%;bottom:24%;animation-delay:-.5s}
+  @keyframes tw{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+
+  /* ---------- frame ---------- */
+  .wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:12px 18px calc(36px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;height:40px}
+  .logo{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .skip{font-size:14px;font-weight:600;color:var(--ink);opacity:.75;text-underline-offset:3px}
+  .skip:hover{opacity:1}
+
+  .trail{position:relative;height:54px;margin:6px 6px 0;transition:opacity .4s}
+  .trail.off{opacity:0;pointer-events:none}
+  .trail .track{position:absolute;left:0;right:0;top:34px;height:8px;border-radius:8px;background:rgba(20,35,27,.16);border:2px solid var(--ink);overflow:hidden}
+  .trail .fill{height:100%;width:0;background:var(--ink);transition:width .7s cubic-bezier(.3,1.4,.5,1)}
+  .trail .stop{position:absolute;top:27px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2.5px solid var(--ink);background:var(--paper);display:grid;place-items:center;font:800 11px var(--display);transition:background-color .4s, transform .4s}
+  .trail .stop.hit{background:var(--butter);transform:scale(1.15)}
+  .trail .rider{position:absolute;top:-13px;width:38px;margin-left:-19px;transition:left .7s cubic-bezier(.3,1.4,.5,1)}
+
+  .topbar{height:34px;display:flex;align-items:center}
+  .back{background:none;border:0;font-weight:700;font-size:15px;padding:6px 2px;visibility:hidden}
   .back.on{visibility:visible}
-  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 0 16px}
-  .screen{animation:in .45s ease both}
-  @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
-  h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(26px,6vw,34px);line-height:1.18;margin-bottom:22px}
-  h1 em{color:var(--mint);font-style:italic}
-  p.sub{color:var(--muted);margin:-8px 0 22px}
-  .opts{display:grid;gap:10px}
+
+  main{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:2vh 0 10px}
+  .scr.center{position:relative;margin:auto 0}
+  .scr{display:flex;flex-direction:column;gap:18px;animation:enter .5s cubic-bezier(.2,1.2,.4,1) both}
+  @keyframes enter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+  /* ---------- Pip + speech ---------- */
+  .pip{display:block;overflow:visible}
+  .pip .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+  @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+  .bob{animation:bob 3.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+  .say{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px 24px 6px 24px;padding:10px 16px 11px;font:700 24px/1.05 var(--hand);box-shadow:4px 4px 0 var(--ink);max-width:72%;transform:rotate(-1.5deg)}
+  .bubble.left{border-radius:24px 24px 24px 6px;transform:rotate(1.5deg)}
+
+  /* ---------- type ---------- */
+  .q{font-size:clamp(32px,9.4vw,50px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variation-settings:"wdth" 80;text-wrap:balance}
+  .q.mid{font-size:clamp(26px,7.4vw,38px);line-height:1.04}
+  .hand{font:700 26px/1.05 var(--hand)}
+
+  /* ---------- stickers (answers) ---------- */
+  .opts{display:grid;gap:11px}
+  .opts.two{grid-template-columns:1fr 1fr}
   .opt{
-    width:100%;text-align:left;padding:16px 18px;min-height:56px;border-radius:14px;border:1px solid var(--line);
-    background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;transition:.15s;
+    --ic:var(--butter);
+    position:relative;display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:62px;
+    padding:10px 16px 10px 10px;background:var(--paper);border:3px solid var(--ink);
+    border-radius:22px 26px 20px 28px;box-shadow:4px 4px 0 var(--ink);font-weight:700;font-size:18px;line-height:1.1;
+    transition:transform .14s, box-shadow .14s, background-color .2s;animation:pop .5s cubic-bezier(.2,1.5,.4,1) both;
   }
-  .opt:hover{border-color:rgba(185,240,200,.5);background:rgba(185,240,200,.08)}
-  .opt:active{transform:scale(.99)}
-  .opt.sel{border-color:var(--mint);background:rgba(185,240,200,.16)}
-  .opts.locked .opt{pointer-events:none;opacity:.55}
-  .opts.locked .opt.sel{opacity:1}
+  .opt:nth-child(odd){transform:rotate(-.8deg)}.opt:nth-child(even){transform:rotate(.7deg)}
+  .opt:nth-child(1){animation-delay:.05s}.opt:nth-child(2){animation-delay:.12s}.opt:nth-child(3){animation-delay:.19s}.opt:nth-child(4){animation-delay:.26s}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9) rotate(-3deg)}}
+  .opt:hover{transform:translate(-2px,-2px) rotate(0);box-shadow:6px 6px 0 var(--ink)}
+  .opt:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .opt .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ic);border:3px solid var(--ink);display:grid;place-items:center;font-size:23px}
+  .opt small{display:block;margin-top:3px;font:600 13px/1 var(--display);opacity:.6}
+  .opt.num{justify-content:center;min-height:92px;font-size:46px;font-weight:800;letter-spacing:-.04em;padding:8px}
+  .opt.num span{font:700 14px var(--display);letter-spacing:0;margin-left:5px;opacity:.6}
+  .opts.locked .opt{pointer-events:none}
+  .opts.locked .opt:not(.sel){opacity:.35;transform:scale(.97)}
+  .opt.sel{background:var(--butter);animation:stamp .4s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes stamp{0%{transform:scale(1)}40%{transform:scale(1.07) rotate(-2deg)}100%{transform:scale(1)}}
+
   .cta{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:20px;
-    padding:0 22px;border-radius:999px;border:0;background:var(--mint);color:#0b2016;font:inherit;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:.15s;
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:62px;padding:0 24px;
+    background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:999px;
+    font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none;box-shadow:4px 4px 0 rgba(255,255,255,.9),4px 4px 0 3px var(--ink);
+    transition:transform .14s, box-shadow .14s;
   }
-  .cta:hover{filter:brightness(1.06)}
-  .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  /* app-style card */
-  .phone{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border-radius:26px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-  .phone .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#0b2016;background:var(--gold);padding:4px 10px;border-radius:999px;margin-bottom:12px;font-weight:600}
-  .phone h3{font-family:Fraunces,serif;font-weight:500;font-size:20px;margin-bottom:6px}
-  .phone .block{padding:14px;border-radius:14px;background:rgba(0,0,0,.18);margin-top:12px}
-  .phone .block small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-  .phone .block p{font-size:15px}
-  .foot{margin-top:14px;font-size:14px;color:var(--mint);text-align:center}
-  .after{color:var(--muted);font-size:14px;text-align:center;margin-top:14px}
-  /* chat */
-  .chat{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;min-height:120px}
-  .bubble{max-width:82%;padding:11px 15px;border-radius:18px;font-size:15px;animation:in .3s ease both}
-  .bubble.them{background:rgba(255,255,255,.1);align-self:flex-start;border-bottom-left-radius:5px}
-  .bubble.me{background:var(--mint);color:#0b2016;align-self:flex-end;border-bottom-right-radius:5px}
-  .bubble.line{background:rgba(242,200,121,.16);border:1px solid rgba(242,200,121,.4);align-self:stretch;max-width:100%;border-radius:14px}
-  .who{font-size:11px;color:var(--muted);margin:0 6px}
-  .typing{display:inline-flex;gap:4px;padding:14px 16px}
-  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
-  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-  @keyframes b{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-  .note{align-self:center;font-size:13px;color:var(--muted);font-style:italic;padding:6px 0;animation:in .4s ease both}
-  .stuck{width:100%;min-height:64px;border-radius:18px;border:0;background:var(--gold);color:#2a1d00;font:inherit;font-weight:600;font-size:18px;cursor:pointer;animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,200,121,.5)}70%{box-shadow:0 0 0 16px rgba(242,200,121,0)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0)}}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chip{flex:1 1 auto;padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;position:relative}
-  .chip.sug{border-color:var(--gold)}
-  .chip.sel{background:rgba(242,200,121,.2);border-color:var(--gold)}
-  /* path */
-  .path{display:flex;align-items:flex-start;justify-content:space-between;margin:16px 0 4px;position:relative}
-  .path:before{content:"";position:absolute;left:8%;right:8%;top:11px;height:2px;background:var(--line)}
-  .node{position:relative;text-align:center;flex:1;font-size:12px;color:var(--muted)}
-  .node b{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 6px;background:var(--bg2);border:2px solid var(--line)}
-  .node.done b{background:var(--mint);border-color:var(--mint)}
-  .node.now b{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(242,200,121,.2)}
-  .node.now,.node.done{color:var(--ink)}
-  /* final */
-  .locked-grid{display:grid;gap:10px;margin:18px 0}
-  .lock{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px dashed rgba(243,239,230,.25);background:rgba(255,255,255,.03)}
-  .lock span.ic{font-size:20px;filter:grayscale(.3)}
-  .lock b{display:block;font-weight:600;font-size:15px}
-  .lock small{color:var(--muted);font-size:13px}
-  .summary{list-style:none;padding:0;display:grid;gap:8px;margin:0 0 6px}
-  .summary li{padding:12px 14px;border-radius:12px;background:var(--card);font-size:14px;color:var(--muted)}
-  .summary li strong{color:var(--ink);font-weight:600}
-  .stores{display:grid;gap:10px;margin-top:6px}
-  .qrs{display:none;gap:18px;justify-content:center;margin-top:20px}
-  .qrs figure{text-align:center;font-size:12px;color:var(--muted)}
-  .qrs img{width:104px;height:104px;border-radius:12px;background:#fff;padding:6px;display:block;margin:0 auto 6px}
-  .proof{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
-  .proof b{color:var(--mint)}
-  @media (min-width:760px) and (hover:hover){.qrs{display:flex}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .cta:hover{transform:translate(-2px,-2px)}
+  .cta:active{transform:translate(3px,3px);box-shadow:none}
+  .cta.light{background:var(--paper);color:var(--ink)}
+  .cta.nudge{animation:wiggle 1.6s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}8%{transform:rotate(-1.4deg) scale(1.02)}16%{transform:rotate(1.4deg) scale(1.02)}24%{transform:rotate(0)}}
+
+  /* ---------- scene: silence ---------- */
+  .scene{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8px;padding-top:6px}
+  .scene .who{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .scene .bubble{max-width:none;font-size:22px;text-align:center}
+  .typing{display:inline-flex;gap:6px;padding:6px 4px}
+  .typing i{width:11px;height:11px;border-radius:50%;background:var(--ink);animation:dot 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes dot{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-6px);opacity:1}}
+  .clock{align-self:center;transform:rotate(-3deg);background:var(--ink);color:#fff;border-radius:999px;padding:6px 16px;font:800 15px var(--display);letter-spacing:.02em;white-space:nowrap}
+  .clock.hot{background:#D7263D;animation:shake .5s infinite}
+  @keyframes shake{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.06)}}
+
+  .sky{position:absolute;left:0;right:0;bottom:100%;height:120px;pointer-events:none;display:none}
+  .fl{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:18px 18px 18px 5px;padding:4px 12px 6px;font:700 20px/1 var(--hand);box-shadow:3px 3px 0 var(--ink);transform:rotate(var(--r,0));animation:drift 6s ease-in-out infinite}
+  .fl:nth-child(2){animation-delay:-2s}.fl:nth-child(3){animation-delay:-4s}
+  @keyframes drift{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  @media (min-height:760px){.sky{display:block}}
+
+  /* ---------- result of the guessing game ---------- */
+  .result{display:flex;flex-direction:column;gap:14px;animation:enter .4s ease both}
+  .faces{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .faces svg{width:100%;height:auto;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+  .big{font-size:clamp(76px,24vw,128px);line-height:.85;font-weight:800;letter-spacing:-.06em;font-variation-settings:"wdth" 76}
+  .big sup{font-size:.45em;vertical-align:top;letter-spacing:0}
+
+  /* ---------- the phone: real app screens ---------- */
+  .phoneWrap{transform:rotate(-1.6deg);animation:enter .6s .1s cubic-bezier(.2,1.2,.4,1) both}
+  .phone{width:min(100%,334px);margin:0 auto;border:4px solid var(--ink);border-radius:42px;background:var(--ink);box-shadow:9px 9px 0 var(--ink);overflow:hidden;position:relative;font-family:var(--app)}
+  .phone .notch{position:absolute;z-index:3;top:9px;left:50%;width:86px;height:22px;margin-left:-43px;background:var(--ink);border-radius:20px}
+  .phone .scrn{height:min(68vh,560px);min-height:440px;overflow-y:auto;scrollbar-width:none;padding:40px 16px 14px;position:relative}
+  .phone .scrn::-webkit-scrollbar{display:none}
+  .phone .nav{display:grid;grid-template-columns:repeat(6,1fr);background:#0A3626;padding:7px 4px 9px}
+  .phone .nav div{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:9px;color:rgba(255,255,255,.62);padding:4px 0;border-radius:14px}
+  .phone .nav div span{font-size:16px;filter:grayscale(.4)}
+  .phone .nav div.on{background:rgba(184,244,206,.18);color:#B8F4CE}
+  .phone .nav div.on span{filter:none}
+  .scrn.paper{background:#F6FAF4;color:#1d2b22}
+  .scrn.emerald{background:linear-gradient(160deg,#1B8A4C,#115C34 55%,#082A1B);color:#fff}
+  .scrn.cream{background:#F5F7F0;color:#1D432B}
+
+  /* task screen (from TaskPage) */
+  .t-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .t-chip{background:#176B3A;color:#fff;border-radius:999px;padding:5px 13px;font-weight:700;font-size:12.5px}
+  .t-segs{display:flex;gap:5px}.t-segs i{width:26px;height:8px;border-radius:6px;background:#D5E3D8;transition:background .4s}.t-segs i.on{background:#24B65E}
+  .insider{background:#fff;border:2px solid #90CAF9;border-radius:15px;padding:14px;text-align:center}
+  .insider b{display:block;color:#2196F3;font-size:17px;margin-bottom:6px}
+  .insider p{font-size:15px;line-height:1.4}
+  .taskText{text-align:center;font-size:23px;line-height:1.35;color:#222;margin:22px 4px 24px;min-height:93px;display:grid;place-items:center}
+  .done{display:block;width:210px;margin:0 auto;border:0;border-radius:15px;background:#4CAF50;color:#fff;font:500 19px var(--app);padding:16px;transition:background .2s, transform .1s}
+  .done:hover{background:#2196F3}.done:active{transform:scale(.97)}
+  .done[disabled]{background:#24B65E;opacity:1;cursor:default}
+  .another{display:block;margin:14px auto 0;background:none;border:0;color:#176B3A;font:600 14px var(--app);padding:8px;text-decoration:underline;text-underline-offset:3px}
+
+  /* quick help (from QuickHelpGuidePage) */
+  .h-chips{display:flex;justify-content:space-between;gap:6px;margin-bottom:14px}
+  .h-chip{flex:1;aspect-ratio:1;max-width:52px;border-radius:15px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);font-size:21px;display:grid;place-items:center;transition:transform .15s, background .2s}
+  .h-chip.on{background:#B8F4CE;border-color:#B8F4CE;transform:translateY(-3px) scale(1.05)}
+  .h-title{display:flex;gap:11px;align-items:center;margin-bottom:14px}
+  .h-title .gi{width:42px;height:42px;flex:none;border-radius:13px;background:rgba(184,244,206,.16);display:grid;place-items:center;font-size:22px}
+  .h-title h4{font-size:21px;line-height:1.12;font-weight:900}
+  .lbl{color:#B8F4CE;font-size:10.5px;font-weight:900;letter-spacing:1.3px;margin:14px 2px 7px}
+  .panel{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:13px;font-size:14px;line-height:1.42;color:rgba(255,255,255,.9)}
+  .say-btn{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 13px;border-radius:15px;border:1px solid rgba(184,244,206,.3);background:rgba(184,244,206,.13);color:#fff;font:600 14.5px/1.38 var(--app);transition:transform .12s, background .2s}
+  .say-btn:active{transform:scale(.98)}.say-btn.cp{background:rgba(184,244,206,.34)}
+  .avoid{display:flex;gap:9px;padding:3px 0}.avoid i{font-style:normal;color:#FF9A8B;font-weight:900}
+  .tip{margin-top:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+  .tip b{display:block;color:#B8F4CE;font-size:10.5px;letter-spacing:1.3px;margin-bottom:6px}
+  .tip p{font-size:14.5px;line-height:1.42;font-weight:600}
+
+  /* your connection (from FriendDetailPage) */
+  .f-bar{font-size:18px;font-weight:500;color:#1D432B;margin-bottom:8px}
+  .f-card{border-radius:26px;padding:14px 14px 12px;text-align:center;background:linear-gradient(135deg,#DFF0DF,#BFDDBF)}
+  .f-card .av{width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:#fff;color:#286B42;font-size:22px;font-weight:900;display:grid;place-items:center}
+  .f-card h4{font-size:21px;font-weight:900}.f-card p{color:#54735A;margin-top:3px;font-size:14px}
+  .f-trail{width:100%;margin:8px 0 2px;display:block}
+  .f-next{background:#fff;border:1px solid #E7EDE5;border-radius:18px;padding:13px 15px;margin:4px 0 14px}
+  .f-next small{color:#54735A;font-weight:700;font-size:12px}.f-next p{margin-top:4px;font-size:15px;line-height:1.35;font-weight:600}
+  .f-cont{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#286B42;color:#fff;border:0;border-radius:16px;padding:15px;font:600 15.5px var(--app)}
+  .f-cont:active{transform:scale(.98)}
+  .f-h{font-size:19px;font-weight:900;margin:20px 0 3px}.f-sub{font-size:13px;color:#6b7a6e;margin-bottom:10px}
+  .f-empty{border:2px dashed #BFD2C2;border-radius:18px;padding:18px;text-align:center;font-size:13.5px;color:#6b7a6e;line-height:1.4}
+
+  /* ---------- finale ---------- */
+  .card{position:relative;transform:rotate(1.8deg);background:var(--paper);border:4px solid var(--ink);border-radius:30px 36px 28px 38px;box-shadow:8px 8px 0 var(--ink);padding:20px 18px 18px;overflow:hidden;animation:enter .7s cubic-bezier(.2,1.4,.4,1) both}
+  .card:before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 50%,#FFD84D33,#FF9EC733,#8EC9FF33,#B8F4CE33,#FFD84D33);animation:spin 9s linear infinite;mix-blend-mode:multiply}
+  @keyframes spin{to{transform:rotate(360deg) scale(1.4)}}
+  .card>*{position:relative}
+  .c-top{display:flex;align-items:center;gap:12px}
+  .c-top .hand{display:block;opacity:.7;font-size:21px}
+  .c-top h2{font-size:clamp(27px,8vw,36px);line-height:.98;font-weight:800;letter-spacing:-.03em;font-variation-settings:"wdth" 80}
+  .stamps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+  .stamps li{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 12px 8px 8px}
+  .stamps li:nth-child(2){transform:rotate(-1deg)}.stamps li:nth-child(3){transform:rotate(.8deg)}
+  .stamps i{font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:20px}
+  .stamps li:nth-child(1) i{background:var(--mint)}.stamps li:nth-child(2) i{background:var(--pink)}.stamps li:nth-child(3) i{background:var(--sky)}
+  .stamps small{display:block;font:700 18px/1 var(--hand);opacity:.65}
+  .stamps b{font-size:15.5px;line-height:1.1;font-weight:700}
+  .go{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .go h3{text-wrap:balance;font-size:clamp(25px,7vw,34px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variation-settings:"wdth" 80}
+  .qrs{display:none;gap:16px;justify-content:center}
+  .qrs figure{text-align:center;font:700 18px var(--hand)}
+  .qrs img{display:block;width:112px;height:112px;margin:0 auto 4px;background:#fff;padding:7px;border:3px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink)}
+  .proof{align-self:center;transform:rotate(-2deg);background:var(--butter);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;font-weight:700;font-size:15px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+  .proof b{font-size:1.5em;letter-spacing:-.03em}
+  .again{background:none;border:0;font:700 22px var(--hand);text-decoration:underline;text-underline-offset:4px;align-self:center;padding:4px}
+
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px;z-index:60;transition:.3s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+  .toast.on{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:700px){.spark:nth-of-type(n+3){display:none}}
+  @media (min-width:760px) and (hover:hover){.qrs{display:flex}.wrap{padding-top:24px}}
+  @media (prefers-reduced-motion:reduce){
+    *,*:before{animation:none!important;transition-duration:.01s!important}
+  }
 </style>
 </head>
-<body>
+<body data-theme="intro">
+<div class="world" aria-hidden="true">
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+  <svg class="spark" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#fff" stroke="#14231B" stroke-width="1.6"/></svg>
+  <svg class="spark" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#14231B"/></svg>
+  <svg class="spark" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#fff" stroke="#14231B" stroke-width="1.6"/></svg>
+  <svg class="spark" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#14231B"/></svg>
+  <div class="grain"></div>
+</div>
+
 <div class="wrap">
   <header>
-    <a class="logo" href="/">Let's <em>Connect</em></a>
+    <a class="logo" href="/">Let's Connect</a>
     <a class="skip" href="/#download" data-track="skip_to_download">Skip to download</a>
   </header>
-  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <div class="trail off" id="trail" aria-hidden="true">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="stop" style="left:33.3%">1</div><div class="stop" style="left:66.6%">2</div><div class="stop" style="left:99%">3</div>
+    <div class="rider" id="rider"></div>
+  </div>
   <div class="topbar"><button class="back" id="back" type="button">&larr; Back</button></div>
-  <main id="stage" aria-live="polite"></main>
+  <main id="stage" aria-live="polite">
+    <noscript><p class="q mid">Turn on JavaScript to play, or <a href="/#download">go straight to the download</a>.</p></noscript>
+  </main>
 </div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
-  /* ---------- config ---------- */
-  var IOS_ID = "6792295616";
-  var ANDROID_PKG = "com.pahal.lc";
-  var QR_IOS = "https://lcletsconnect.com/assets/qr-ios-BJZ0LOHC.png";
-  var QR_ANDROID = "https://lcletsconnect.com/assets/qr-android-DZStRBsc.png";
+  /* ============ config ============ */
+  var IOS_ID = "6792295616", ANDROID_PKG = "com.pahal.lc";
+  var INK = "#14231B";
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- analytics (plugs into whatever you already use) ---------- */
+  /* ============ analytics (uses whatever is already on the page) ============ */
   function track(name, props){
     props = props || {};
     try{
       if (window.plausible) window.plausible(name, {props: props});
       if (window.posthog && window.posthog.capture) window.posthog.capture(name, props);
       if (window.gtag) window.gtag("event", name, props);
-      if (window.dataLayer && !window.gtag) window.dataLayer.push(Object.assign({event:name}, props));
+      else if (window.dataLayer) window.dataLayer.push(Object.assign({event:name}, props));
     }catch(e){}
     if (location.hostname === "localhost" || location.protocol === "file:") console.log("[track]", name, props);
   }
   document.addEventListener("click", function(e){
-    var t = e.target.closest("[data-track]");
-    if (t) track(t.getAttribute("data-track"));
+    var t = e.target.closest("[data-track]"); if (t) track(t.getAttribute("data-track"));
   });
 
-  /* ---------- content ---------- */
-  var PLACES = [
-    {k:"work",   label:"At work or school",         opener:"“Hey, I don’t think we’ve properly met. I’m [your name]. What are you working on lately?”"},
-    {k:"cafe",   label:"At a café or gym",          opener:"“I keep seeing people get that. Is it as good as it looks?”"},
-    {k:"party",  label:"At a party or event",       opener:"“So how do you know the host?”"},
-    {k:"online", label:"Online, then in person",    opener:"“We’ve been chatting online for a while. It’s nice to finally say hi in person.”"}
+  /* ============ content (strings in quotes come straight from the app) ============ */
+  var MISSIONS = [
+    {k:"time",   icon:"⌚", short:"Ask someone the time",            full:"Ask someone what time it is"},
+    {k:"coffee", icon:"☕", short:"Ask where to get coffee",         full:"Ask someone for directions to a nearby coffee place"},
+    {k:"atm",    icon:"🏧", short:"Ask where the ATM is",            full:"Ask someone if there's an ATM nearby"}
   ];
-  var BLOCKERS = [
-    {k:"words",  label:"I didn’t know what to say",            reframe:"You don’t need a clever line. One small, honest observation is enough. Most people are relieved when someone else goes first."},
-    {k:"weird",  label:"What if they think it’s weird?",       reframe:"Most people feel a small lift when someone says hi. You’re not interrupting. You’re giving them a nice moment."},
-    {k:"rehearse",label:"I rehearsed it so long the moment passed", reframe:"A good-enough line said in the next five seconds beats a perfect one never said. Pick the easy one and go."},
-    {k:"froze",  label:"I just froze",                         reframe:"Freezing is your body treating “hi” like a threat. Breathe out slowly, then say one simple sentence. It gets easier right after."}
-  ];
-  var SAM_REPLY = [
-    {k:"same",  label:"Oh, same.",                       sam:"Yeah."},
-    {k:"deeper",label:"What’s been the hardest part?",   sam:"Honestly? Just a lot at once."},
-    {k:"anyway",label:"Haha yeah. Anyway…",              sam:"Ha. Yeah."}
-  ];
-  var STALL = [
-    {k:"ask",   label:"Ask another question",        fix:"deeper"},
-    {k:"share", label:"Share something about yourself", fix:"fill"},
-    {k:"exit",  label:"Look for a way out",          fix:"exit"}
-  ];
-  var FIXES = {
-    fill:  {label:"Fill the silence",  line:"“Totally random, but do you have any plans this weekend, or is it a recovery weekend?”"},
-    deeper:{label:"Go deeper",         line:{
-              same:"“Same how? Is it work stuff, or more everything-at-once?”",
-              deeper:"“A lot at once, like work and life both? I’m curious what’s weighing most.”",
-              anyway:"“Sorry, I rushed past that. What actually made it such a long week?”"}},
-    exit:  {label:"Exit gracefully",   line:"“I’m going to grab a refill, but I really enjoyed this. Let’s pick it up next time.”"}
-  };
-  var RELS = [
-    {k:"coworker", label:"Coworker",            noun:"coworker",          hello:"Ask what they’re working on that they actually enjoy."},
-    {k:"neighbor", label:"Neighbor",            noun:"neighbor",          hello:"Ask what they like most about the neighborhood."},
-    {k:"fof",      label:"Friend of a friend",  noun:"friend of a friend",hello:"Ask how they and your mutual friend first met."},
-    {k:"class",    label:"Someone from a class or club", noun:"classmate", hello:"Ask what made them join in the first place."}
-  ];
-  var STAGES = [
-    {k:"hi",     label:"We say hi",                          idx:0},
-    {k:"chat",   label:"We’ve chatted a few times",          idx:1},
-    {k:"real",   label:"We’ve talked about real things",    idx:2},
-    {k:"follow", label:"We follow each other but never talk",idx:0}
-  ];
-  var PATH = ["Hello","Chat","Real talk","Friend"];
+  var GUESSES = [2,5,7,9];
+  var RC_LOW  = "Many people are hoping someone talks to them first.";
+  var RC_HIGH = "The anticipation of a conversation is often scarier than the conversation itself.";
 
-  function nextStep(rel, stage){
-    if (stage.k === "hi")     return "Ask one real question instead of “how are you?” " + rel.hello;
-    if (stage.k === "follow") return "Reply to something they posted with a genuine question. That turns a follow into a first chat.";
-    if (stage.k === "chat")   return "Ask about something they mentioned last time. It shows you listened.";
-    return "Suggest something low-pressure: a coffee, a walk, or something you both mentioned.";
+  var SILENCE = [
+    {k:"blank", icon:"🫥", label:"Go totally blank",                      guide:"keep",     arch:"The Brain-Buffering Charmer"},
+    {k:"nod",   icon:"😅", label:"Nod and say “cool”",                    guide:"interest", arch:"The Friendly Nodder"},
+    {k:"exit",  icon:"🏃", label:"Look for the exit",                     guide:"exit",     arch:"The Smooth Escape Artist"},
+    {k:"weird", icon:"🤦", label:"Say something weird, then replay it",   guide:"recover",  arch:"The Lovable Overthinker"}
+  ];
+  var GUIDES = {
+    keep:{icon:"💬", title:"Keep a conversation going",
+      situation:"They answered you, and now your mind is blank.",
+      say:["“Oh nice! Where did you go? Was it your first time there?”","“What do you enjoy most about it?”","“I've been wanting to try that. Any tips?”"],
+      avoid:["One-word replies like “cool” and then silence.","Firing question after question."],
+      tip:"A conversation is a two-way exchange, not an interview. Follow what they just said, then add something of your own."},
+    silence:{icon:"🤫", title:"Handle awkward silence",
+      situation:"The conversation stalled and you can feel the quiet.",
+      say:["“Random question: what's the best thing you've watched lately?”","“So what's been the highlight of your week?”","“I realized I don't know how you ended up here. What's the story?”"],
+      avoid:["Panicking or saying “this is awkward”.","Apologizing for the silence."],
+      tip:"Pauses are normal. A short silence feels much longer to you than it does to them."},
+    exit:{icon:"👋", title:"Exit gracefully",
+      situation:"You need to go, and you want to leave on a warm note.",
+      say:["“It was really nice talking to you! I'll catch you later.”","“I should get going, but hopefully we'll talk again soon.”","“I'm going to grab something to eat. See you around!”"],
+      avoid:["Disappearing mid-sentence.","Elaborate fake excuses."],
+      tip:"You don't need an elaborate excuse. Being warm, clear and respectful is enough."},
+    interest:{icon:"👀", title:"Show interest without overdoing it",
+      situation:"You want the other person to feel heard without it feeling forced.",
+      say:["“Wait, how did that turn out?”","“How did your presentation go? You mentioned it last week.”","“That sounds like it meant a lot to you.”"],
+      avoid:["Over-the-top reactions.","Checking your phone while they talk."],
+      tip:"Listen for one detail and ask about it later. Remembering small things beats big reactions."},
+    recover:{icon:"🔄", title:"Recover from an awkward moment",
+      situation:"You said something odd, or you lost your train of thought.",
+      say:["“That came out wrong! What I meant was…”","“Okay, let me start over.”","“Ha, that was random. Anyway, how's your week going?”"],
+      avoid:["Long apologies.","Replaying the moment in your head mid-conversation."],
+      tip:"People forget awkward moments much faster than you do. A light laugh and moving on works."}
+  };
+  var GUIDE_ORDER = ["keep","silence","exit","interest","recover"];
+
+  var PEOPLE = [
+    {k:"work",  icon:"💼", label:"A coworker",              noun:"coworker",          initial:"C"},
+    {k:"neigh", icon:"🏡", label:"A neighbor",              noun:"neighbor",          initial:"N"},
+    {k:"fof",   icon:"🤝", label:"A friend of a friend",    noun:"friend of a friend",initial:"F"},
+    {k:"class", icon:"🎓", label:"Someone from class or a club", noun:"classmate",    initial:"C"}
+  ];
+  var STAGE_NAMES = ["Small Talk","Medium Talk","Big Talk","Voice Call","Play Time","Hygge"];
+  var WHERE = [
+    {k:"hi",   label:"We just say hi",             tag:"Small Talk",  idx:0, task:"Ask someone for directions to a nearby coffee place"},
+    {k:"chat", label:"We've chatted a few times",  tag:"Medium Talk", idx:1, task:"Compliment someone on one of their accessories and ask where they got it from"},
+    {k:"real", label:"We've had real talks",       tag:"Big Talk",    idx:2, task:"When was one time in your life that you felt the bravest?"},
+    {k:"hang", label:"We hang out",                tag:"Play Time",   idx:4, task:"Play Pictionary"}
+  ];
+  var IC = ["#FFD84D","#FF9EC7","#8EC9FF","#B8F4CE"];
+
+  /* ============ state ============ */
+  var S = {};
+  var step = 0, cleanups = [];
+  function reset(){ S = {guess:null, mission:0, doneTask:false, crowd:null, silence:null, guide:"keep", who:null, where:null}; }
+  reset();
+
+  var $stage = document.getElementById("stage"), $back = document.getElementById("back");
+  var $trail = document.getElementById("trail"), $fill = document.getElementById("fill"), $rider = document.getElementById("rider");
+
+  /* ============ little helpers ============ */
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function onLeave(fn){ cleanups.push(fn); }
+  function vibrate(){ try{ if (!reduced && navigator.vibrate) navigator.vibrate(12); }catch(e){} }
+  function copyText(t){
+    function fallback(){ try{ var ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;opacity:0;top:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }catch(e){} }
+    try{ if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).catch(fallback); return; } }catch(e){}
+    fallback();
+  }
+  var toastT;
+  function toast(msg){
+    var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 1500);
   }
 
-  /* ---------- state ---------- */
-  var S = {place:null, blocker:null, sam:null, stall:null, rel:null, stage:null, fixesTried:[]};
-  var step = 0;
+  /* ============ Pip, the sprout blob ============ */
+  function pip(mood, size, fill, sprout){
+    fill = fill || "#B8F4CE"; mood = mood || "hi"; if (sprout === undefined) sprout = true;
+    var eyeR = mood === "wow" ? 10 : 7.5;
+    var eyes = '<g class="eyes"><circle cx="44" cy="58" r="'+eyeR+'" fill="'+INK+'"/><circle cx="76" cy="58" r="'+eyeR+'" fill="'+INK+'"/>'+
+      '<circle cx="'+(46.5)+'" cy="'+(55)+'" r="'+(mood==="wow"?3.4:2.4)+'" fill="#fff"/><circle cx="'+(78.5)+'" cy="'+(55)+'" r="'+(mood==="wow"?3.4:2.4)+'" fill="#fff"/></g>';
+    var mouth = {
+      hi:   '<path d="M46 78 Q60 92 74 78" stroke="'+INK+'" stroke-width="4.5" stroke-linecap="round" fill="none"/>',
+      worry:'<path d="M45 86 Q52.5 77 60 86 T75 86" stroke="'+INK+'" stroke-width="4.5" stroke-linecap="round" fill="none"/>',
+      wow:  '<ellipse cx="60" cy="84" rx="8" ry="10" fill="'+INK+'"/>',
+      party:'<path d="M43 74 Q60 104 77 74 Z" fill="'+INK+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M52 90 Q60 83 68 90 Q60 97 52 90Z" fill="#FF8A73"/>'
+    }[mood];
+    var extra = "";
+    if (mood === "worry") extra = '<path d="M101 28 C94 42 94 52 101 54 C108 52 108 42 101 28Z" fill="#8EC9FF" stroke="'+INK+'" stroke-width="3"/>';
+    var top = "";
+    if (mood === "party") top = '<path d="M40 10 L60 -30 L80 10Z" fill="#FF8A73" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><path d="M46 -2 L74 -2" stroke="#FFD84D" stroke-width="5"/><circle cx="60" cy="-32" r="6" fill="#FFD84D" stroke="'+INK+'" stroke-width="3"/>';
+    else if (sprout) top = '<path d="M60 11 C60 0 56 -8 52 -14" stroke="'+INK+'" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 -14 C42 -20 32 -14 30 -6 C40 -4 48 -8 52 -14Z" fill="#2BC36A" stroke="'+INK+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M54 -12 C60 -24 72 -26 78 -20 C74 -12 64 -8 54 -12Z" fill="#6EE29A" stroke="'+INK+'" stroke-width="3.5" stroke-linejoin="round"/>';
+    return '<svg class="pip" viewBox="-12 -40 144 164" width="'+size+'" height="'+(size*164/144)+'" aria-hidden="true">'+
+      '<path d="M60 10 C90 8 114 30 114 62 C114 94 92 116 60 116 C28 116 6 94 6 62 C6 30 30 12 60 10Z" fill="'+fill+'" stroke="'+INK+'" stroke-width="4.5" stroke-linejoin="round"/>'+
+      '<ellipse cx="31" cy="74" rx="8" ry="5" fill="#FF9EC7" opacity=".85"/><ellipse cx="89" cy="74" rx="8" ry="5" fill="#FF9EC7" opacity=".85"/>'+
+      eyes+mouth+extra+top+'</svg>';
+  }
+  function face(i, color, kind){
+    var base = '<circle cx="20" cy="20" r="17" fill="'+color+'" stroke="'+INK+'" stroke-width="2.6"/>';
+    var inner = kind === "busy"
+      ? '<path d="M5 21 C5 4 35 4 35 21" stroke="'+INK+'" stroke-width="3" fill="none"/><circle cx="5.5" cy="23" r="4.2" fill="'+INK+'"/><circle cx="34.5" cy="23" r="4.2" fill="'+INK+'"/><path d="M13 21h5M22 21h5" stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round"/><path d="M15 29h10" stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round"/>'
+      : '<circle cx="14.5" cy="18" r="2.5" fill="'+INK+'"/><circle cx="25.5" cy="18" r="2.5" fill="'+INK+'"/><path d="M13 25 Q20 32 27 25" stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round" fill="none"/>';
+    return '<svg viewBox="0 0 40 40" style="animation-delay:'+(i*90)+'ms" aria-hidden="true">'+base+inner+'</svg>';
+  }
 
-  var $stage = document.getElementById("stage");
-  var $bar = document.getElementById("bar");
-  var $back = document.getElementById("back");
+  /* ============ confetti ============ */
+  var cv = document.getElementById("confetti"), cx = cv.getContext("2d"), parts = [], raf = 0, dpr = 1;
+  function fit(){ dpr = Math.min(window.devicePixelRatio||1, 2); cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; }
+  fit(); addEventListener("resize", fit);
+  function burst(el, n){
+    if (reduced) return;
+    var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : {left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+    var x = r.left + r.width/2, y = r.top + r.height/2, cols = ["#FFD84D","#FF8A73","#B7A6FF","#B8F4CE","#2BC36A","#FF9EC7","#8EC9FF",INK];
+    for (var i=0;i<(n||110);i++){
+      var a = Math.random()*Math.PI*2, sp = 5 + Math.random()*11;
+      parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-7,w:6+Math.random()*7,h:4+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.5,c:cols[(Math.random()*cols.length)|0],round:Math.random()<.35,life:0});
+    }
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function loop(){
+    cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); cx.scale(dpr,dpr);
+    parts = parts.filter(function(p){ return p.life < 130 && p.y < innerHeight + 40; });
+    parts.forEach(function(p){
+      p.vy += .38; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life++;
+      cx.save(); cx.globalAlpha = Math.min(1, (130-p.life)/40); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle = p.c;
+      if (p.round){ cx.beginPath(); cx.arc(0,0,p.h/1.3,0,6.3); cx.fill(); } else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      cx.restore();
+    });
+    raf = parts.length ? requestAnimationFrame(loop) : 0;
+    if (!raf) cx.clearRect(0,0,cv.width,cv.height);
+  }
 
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-
-  function choice(el, cfg){
-    el.innerHTML = '<div class="screen"><p class="eyebrow">'+cfg.round+'</p><h1>'+cfg.prompt+'</h1>'+
-      '<div class="opts">'+cfg.opts.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'">'+o.label+'</button>'}).join("")+'</div></div>';
-    var box = el.querySelector(".opts");
-    el.querySelectorAll(".opt").forEach(function(b){
+  /* ============ building blocks ============ */
+  function sayRow(bubbleHtml, mood, pipHtml){
+    return '<div class="say"><div class="bubble">'+bubbleHtml+'</div><div class="bob" id="pipbox">'+(pipHtml || pip(mood||"hi", 84))+'</div></div>';
+  }
+  function optsHtml(list, cls){
+    return '<div class="opts '+(cls||"")+'">'+list.map(function(o,i){
+      var inner = cls && cls.indexOf("numgrid")>-1
+        ? o.label
+        : '<span class="ic" style="--ic:'+IC[i%IC.length]+'">'+o.icon+'</span><span>'+esc(o.label)+(o.tag?'<small>'+esc(o.tag)+'</small>':'')+'</span>';
+      return '<button type="button" class="opt'+(cls&&cls.indexOf("numgrid")>-1?" num":"")+'" data-i="'+i+'">'+inner+'</button>';
+    }).join("")+'</div>';
+  }
+  function bindOpts(root, list, id, cb){
+    var box = root.querySelector(".opts");
+    root.querySelectorAll(".opt").forEach(function(b){
       b.onclick = function(){
         if (box.classList.contains("locked")) return;
-        box.classList.add("locked"); b.classList.add("sel");
-        var o = cfg.opts[+b.dataset.i];
-        track("demo_answer", {question:cfg.id, answer:o.k});
-        setTimeout(function(){cfg.onPick(o)}, 260);
+        box.classList.add("locked"); b.classList.add("sel"); vibrate();
+        var o = list[+b.dataset.i];
+        track("demo_answer", {question:id, answer:o.k || String(o.v)});
+        setTimeout(function(){ cb(o); }, 380);
       };
     });
   }
-
-  function cta(label, handler, ghost){
-    var b = document.createElement("button");
-    b.type="button"; b.className="cta"+(ghost?" ghost":""); b.textContent=label; b.onclick=handler; return b;
+  function phoneHtml(inner, theme, tab){
+    var items = [["✅","Task"],["👥","Friends"],["💡","Help"],["🧠","Exercise"],["🏆","Rewards"],["🙂","Profile"]];
+    return '<div class="phoneWrap"><div class="phone"><div class="notch"></div><div class="scrn '+theme+'">'+inner+'</div>'+
+      '<div class="nav">'+items.map(function(it){return '<div'+(it[1]===tab?' class="on"':'')+'><span>'+it[0]+'</span>'+it[1]+'</div>';}).join("")+'</div></div></div>';
+  }
+  function cta(label, handler, cls){
+    var b = document.createElement("button"); b.type = "button"; b.className = "cta"+(cls?" "+cls:""); b.textContent = label; b.onclick = handler; return b;
   }
 
-  /* ---------- screens ---------- */
-  var SCREENS = [
-    /* 0 intro */
-    function(el){
-      el.innerHTML = '<div class="screen"><p class="eyebrow">A 60-second demo</p>'+
-        '<h1>Feel what it’s like to <em>start the conversation</em> without the dread.</h1>'+
-        '<p class="sub">Three quick rounds. No typing, no sign-up. Just tap.</p></div>';
-      el.firstChild.appendChild(cta("Start the demo →", function(){track("demo_start"); go(1)}));
-    },
-    /* 1 R1 Q1 */
-    function(el){ choice(el,{id:"r1q1",round:"Round 1 of 3 · Calming social nerves",
-      prompt:"Think of the last time you wanted to talk to someone but didn’t. <em>Where was it?</em>",
-      opts:PLACES,onPick:function(o){S.place=o;go(2)}}); },
-    /* 2 R1 Q2 */
-    function(el){ choice(el,{id:"r1q2",round:"Round 1 of 3 · Calming social nerves",
-      prompt:"What stopped you?",opts:BLOCKERS,onPick:function(o){S.blocker=o;go(3)}}); },
-    /* 3 R1 reveal */
-    function(el){
-      el.innerHTML = '<div class="screen"><p class="eyebrow">Here’s what the app would send you</p>'+
-        '<div class="phone"><span class="tag">Today’s nudge</span><h3>Take one breath. Then say hi.</h3>'+
-        '<div class="block"><small>A kinder way to see it</small><p>'+esc(S.blocker.reframe)+'</p></div>'+
-        '<div class="block"><small>Easy opener · '+esc(S.place.label.toLowerCase())+'</small><p>'+S.place.opener+'</p></div></div>'+
-        '<p class="foot">This is what a daily nudge feels like.</p></div>';
-      el.firstChild.appendChild(cta("Next: when the chat stalls →", function(){go(4)}));
-    },
-    /* 4 R2 chat sim */
-    function(el){
-      el.innerHTML = '<div class="screen"><p class="eyebrow">Round 2 of 3 · Quick conversation save</p>'+
-        '<h1 id="ct">Sam just said something. <em>Reply like you would in real life.</em></h1>'+
-        '<div class="chat" id="chat"></div><div id="copts"></div></div>';
-      var chat = el.querySelector("#chat"), copts = el.querySelector("#copts"), ct = el.querySelector("#ct");
-      function bubble(who, text){
-        var d = document.createElement("div"); d.className="bubble "+who; d.textContent=text; chat.appendChild(d); return d;
-      }
-      function typing(){
-        var d = document.createElement("div"); d.className="bubble them typing"; d.innerHTML="<i></i><i></i><i></i>"; chat.appendChild(d); return d;
-      }
-      function opts(list, cb){
-        copts.innerHTML = '<div class="opts">'+list.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'">'+o.label+'</button>'}).join("")+'</div>';
-        var box = copts.firstChild;
-        copts.querySelectorAll(".opt").forEach(function(b){
-          b.onclick = function(){
-            if (box.classList.contains("locked")) return;
-            box.classList.add("locked"); b.classList.add("sel");
-            var o = list[+b.dataset.i]; setTimeout(function(){cb(o)}, 220);
-          };
-        });
-      }
-      bubble("them","Yeah, it’s been a long week, honestly.");
-      opts(SAM_REPLY, function(o){
-        S.sam = o; track("demo_answer",{question:"r2q1",answer:o.k});
-        copts.innerHTML=""; bubble("me",o.label);
-        var t = typing();
-        setTimeout(function(){
-          t.remove(); bubble("them", o.sam);
-          setTimeout(function(){
-            var n = document.createElement("div"); n.className="note"; n.textContent="…Sam goes quiet. Three seconds feel like thirty."; chat.appendChild(n);
-            ct.innerHTML = "What do you <em>do?</em>";
-            opts(STALL, function(s){
-              S.stall = s; track("demo_answer",{question:"r2q2",answer:s.k}); go(5);
-            });
-          }, 700);
-        }, 1000);
+  /* ============ screens ============ */
+  var SCREENS = [];
+
+  /* 0 — hook */
+  SCREENS[0] = function(el){
+    el.innerHTML = '<div class="scr center">'+
+      '<div class="sky" aria-hidden="true"><span class="fl" style="left:1%;top:6px;--r:-5deg">so… hi?</span><span class="fl" style="right:2%;top:30px;--r:5deg">haha yeah.</span><span class="fl" style="left:34%;top:78px;--r:-2deg">…</span></div>'+
+      '<div class="say" style="justify-content:center;gap:0;flex-direction:column;align-items:center">'+
+        '<div class="bubble left" style="margin-bottom:-6px;z-index:1">psst… wanna never run out of things to say?</div>'+
+        '<div class="bob">'+pip("hi",150)+'</div></div>'+
+      '<h1 class="q" style="text-align:center">Survive 3 awkward moments.</h1>'+
+      '<p class="hand" style="text-align:center;margin-top:-6px">60 seconds. no typing. just tap.</p></div>';
+    el.firstChild.appendChild(cta("I'm in", function(){ track("demo_start"); vibrate(); go(1); }, "nudge"));
+  };
+
+  /* 1 — round 1, question 1: the guessing game */
+  SCREENS[1] = function(el){
+    var list = GUESSES.map(function(n){ return {v:n, k:"g"+n, label:n+"<span>of 10</span>"}; });
+    el.innerHTML = '<div class="scr">'+sayRow("tiny brave things first","hi")+
+      '<h1 class="q">You say hi to 10 strangers. How many say hi back?</h1>'+
+      optsHtml(list,"two numgrid")+'</div>';
+    bindOpts(el, list, "r1q1", function(o){
+      S.guess = o.v;
+      var scr = el.firstChild, box = scr.querySelector(".opts");
+      document.getElementById("pipbox").innerHTML = pip("wow",84);
+      var cols = ["#FFD84D","#FF9EC7","#8EC9FF","#B8F4CE","#B7A6FF","#FFD84D","#FF8A73","#8EC9FF","#B8F4CE","#FF9EC7"];
+      var msg = o.v <= 5 ? "Most people guess about 4. Your brain is being dramatic." : (o.v === 7 ? "Close. Real people are even nicer." : "You know people. Spot on.");
+      var res = document.createElement("div"); res.className = "result";
+      res.innerHTML = '<div class="faces">'+cols.map(function(c,i){return face(i,c,i===9?"busy":"nice");}).join("")+'</div>'+
+        '<div class="big"><span id="cnt">0</span><sup>%</sup></div>'+
+        '<p class="hand">'+msg+' The real number is 92%. The tenth one just had headphones on.</p>';
+      box.replaceWith(res);
+      var cnt = document.getElementById("cnt"), t0 = performance.now();
+      function tick(t){ var p = Math.min(1,(t-t0)/1000); cnt.textContent = Math.round(92*(1-Math.pow(1-p,3))); if (p<1) requestAnimationFrame(tick); else burst(cnt,50); }
+      if (reduced) cnt.textContent = "92"; else requestAnimationFrame(tick);
+      scr.appendChild(cta("Pick a mission", function(){ go(2); }));
+    });
+  };
+
+  /* 2 — round 1, question 2: pick a real mission */
+  SCREENS[2] = function(el){
+    var list = MISSIONS.map(function(m,i){ return {k:m.k, icon:m.icon, label:m.short, i:i}; });
+    el.innerHTML = '<div class="scr">'+sayRow("real missions, straight from the app","hi")+
+      '<h1 class="q">Pick your first mission.</h1>'+optsHtml(list)+'</div>';
+    bindOpts(el, list, "r1q2", function(o){ S.mission = o.i; go(3); });
+  };
+
+  /* 3 — round 1 reveal: the real task screen */
+  SCREENS[3] = function(el){
+    var rc = S.guess <= 5 ? RC_LOW : RC_HIGH;
+    var inner = '<div class="t-top"><span class="t-chip">Small Talk</span><span class="t-segs"><i id="s1"></i><i></i></span></div>'+
+      '<div class="insider"><b>Shh: insider info</b><p>'+esc(rc)+'</p></div>'+
+      '<div class="taskText" id="taskText">'+esc(MISSIONS[S.mission].full)+'</div>'+
+      '<button class="done" id="done" type="button">Done</button>'+
+      '<button class="another" id="another" type="button">Another Task</button>';
+    el.innerHTML = '<div class="scr">'+sayRow("that's the real app. go on, tap Done.","hi")+phoneHtml(inner,"paper","Task")+'</div>';
+    var scr = el.firstChild, done = document.getElementById("done");
+    document.getElementById("another").onclick = function(){
+      S.mission = (S.mission + 1) % MISSIONS.length;
+      var tt = document.getElementById("taskText"); tt.textContent = MISSIONS[S.mission].full; vibrate();
+      track("demo_another_task");
+    };
+    done.onclick = function(){
+      if (S.doneTask) return; S.doneTask = true; vibrate();
+      done.textContent = "Nice! 1 down"; done.disabled = true;
+      document.getElementById("s1").classList.add("on");
+      document.getElementById("pipbox").innerHTML = pip("party",84);
+      burst(done, 120); toast("Mission done");
+      track("demo_done_tap");
+      plain.remove();
+      var next = cta("Next level", function(){ go(4); }, "nudge"); scr.appendChild(next);
+      setTimeout(function(){ next.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"}); }, 700);
+    };
+    var plain = cta("Skip, next level", function(){ go(4); }, "light");
+    scr.appendChild(plain);
+  };
+
+  /* 4 — round 2, question 1: the awkward silence scene */
+  SCREENS[4] = function(el){
+    var list = [
+      {k:"always", icon:"😬", label:"Every single time"},
+      {k:"some",   icon:"🙃", label:"A few times, yeah"},
+      {k:"never",  icon:"😎", label:"Never. Teach me"}
+    ];
+    el.innerHTML = '<div class="scr">'+
+      '<div class="clock" id="clock">awkward silence 0:00</div>'+
+      '<div class="scene">'+
+        '<div class="who"><div class="bubble left">omg hi!! so… how’s life lately?</div>'+pip("hi",78,"#B7A6FF",false)+'</div>'+
+        '<div class="who"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div><div id="pipbox">'+pip("worry",78)+'</div></div>'+
+      '</div>'+
+      '<h1 class="q mid">Ever met someone out of nowhere, then had zero clue what to say after “how’s life lately?”</h1>'+
+      optsHtml(list)+'</div>';
+    var secs = 0, clock = document.getElementById("clock");
+    var iv = setInterval(function(){ secs++; clock.textContent = "awkward silence 0:" + (secs<10?"0":"") + secs; if (secs >= 6) clock.classList.add("hot"); }, 1000);
+    onLeave(function(){ clearInterval(iv); });
+    bindOpts(el, list, "r2q1", function(o){ S.crowd = o.k; go(5); });
+  };
+
+  /* 5 — round 2, question 2 */
+  SCREENS[5] = function(el){
+    el.innerHTML = '<div class="scr">'+sayRow("be honest. nobody's watching","worry")+
+      '<h1 class="q">So in the silence, you…</h1>'+optsHtml(SILENCE.map(function(s){return {k:s.k,icon:s.icon,label:s.label};}))+'</div>';
+    bindOpts(el, SILENCE, "r2q2", function(o){ S.silence = o; S.guide = o.guide; go(6); });
+  };
+
+  /* 6 — round 2 reveal: Quick Help */
+  SCREENS[6] = function(el){
+    var inner = '<div class="h-chips" id="chips">'+GUIDE_ORDER.map(function(k){return '<button type="button" class="h-chip" data-g="'+k+'" aria-label="'+esc(GUIDES[k].title)+'">'+GUIDES[k].icon+'</button>';}).join("")+'</div><div id="gbody"></div>';
+    var line = S.crowd === "always" ? "every single time? same. here's your cheat sheet." : "good news: there's a cheat sheet for that.";
+    el.innerHTML = '<div class="scr">'+sayRow(line,"hi")+phoneHtml(inner,"emerald","Help")+'</div>';
+    var scr = el.firstChild;
+    function show(k){
+      S.guide = k; var g = GUIDES[k];
+      document.querySelectorAll(".h-chip").forEach(function(c){ c.classList.toggle("on", c.dataset.g === k); });
+      document.getElementById("gbody").innerHTML =
+        '<div class="h-title"><div class="gi">'+g.icon+'</div><h4>'+esc(g.title)+'</h4></div>'+
+        '<div class="lbl">THE SITUATION</div><div class="panel">'+esc(g.situation)+'</div>'+
+        '<div class="lbl">WHAT YOU CAN SAY (tap to copy)</div>'+g.say.map(function(s){return '<button type="button" class="say-btn">'+esc(s)+'</button>';}).join("")+
+        '<div class="lbl">WHAT TO AVOID</div><div class="panel">'+g.avoid.map(function(a){return '<div class="avoid"><i>✕</i><span>'+esc(a)+'</span></div>';}).join("")+'</div>'+
+        '<div class="tip"><b>LC TIP</b><p>'+esc(g.tip)+'</p></div>';
+      document.querySelectorAll(".say-btn").forEach(function(b){
+        b.onclick = function(){
+          copyText(b.textContent);
+          b.classList.add("cp"); setTimeout(function(){ b.classList.remove("cp"); }, 700);
+          toast("Copied"); vibrate(); track("demo_copy_line",{guide:k});
+        };
       });
-    },
-    /* 5 R2 reveal */
-    function(el){
-      el.innerHTML = '<div class="screen"><p class="eyebrow">What if you had a way out of that moment?</p>'+
-        '<div class="phone"><span class="tag">Quick save</span><h3>Stuck mid-conversation?</h3>'+
-        '<p style="color:var(--muted);font-size:14px;margin-bottom:14px">Tap once, get a line. Works while you’re still talking.</p>'+
-        '<button type="button" class="stuck" id="stuck">I’m stuck</button>'+
-        '<div id="fixes"></div></div>'+
-        '<p class="foot">Tap once, get a line.</p><div id="next"></div></div>';
-      var fixes = el.querySelector("#fixes"), next = el.querySelector("#next");
-      el.querySelector("#stuck").onclick = function(){
-        track("demo_stuck_tap");
-        this.style.animation="none";
-        var sug = S.stall.fix;
-        fixes.innerHTML = '<div class="chips">'+["fill","deeper","exit"].map(function(k){
-          return '<button type="button" class="chip'+(k===sug?" sug":"")+'" data-k="'+k+'">'+FIXES[k].label+(k===sug?" ★":"")+'</button>';
-        }).join("")+'</div><div id="line"></div>';
-        fixes.querySelectorAll(".chip").forEach(function(c){
-          c.onclick = function(){
-            var k = c.dataset.k;
-            fixes.querySelectorAll(".chip").forEach(function(x){x.classList.remove("sel")}); c.classList.add("sel");
-            var line = k==="deeper" ? FIXES.deeper.line[S.sam.k] : FIXES[k].line;
-            fixes.querySelector("#line").innerHTML = '<div class="bubble line" style="margin-top:12px">'+line+'</div>';
-            track("demo_fix_tap",{fix:k});
-            if (S.fixesTried.indexOf(k)<0) S.fixesTried.push(k);
-            if (!next.firstChild) next.appendChild(cta("Next: turning acquaintances into friends →", function(){go(6)}));
-          };
-        });
-      };
-    },
-    /* 6 R3 Q1 */
-    function(el){ choice(el,{id:"r3q1",round:"Round 3 of 3 · Progress beyond small talk",
-      prompt:"Think of someone you know a little but would like to know better. <em>How do you know them?</em>",
-      opts:RELS,onPick:function(o){S.rel=o;go(7)}}); },
-    /* 7 R3 Q2 */
-    function(el){ choice(el,{id:"r3q2",round:"Round 3 of 3 · Progress beyond small talk",
-      prompt:"Where are things with them right now?",opts:STAGES,onPick:function(o){S.stage=o;go(8)}}); },
-    /* 8 R3 reveal */
-    function(el){
-      var nodes = PATH.map(function(p,i){
-        var cls = i<S.stage.idx ? "done" : (i===S.stage.idx ? "now" : "");
-        return '<div class="node '+cls+'"><b></b>'+p+'</div>';
-      }).join("");
-      el.innerHTML = '<div class="screen"><p class="eyebrow">Here’s how the app tracks it for you</p>'+
-        '<div class="phone"><span class="tag">Your people</span><h3>Your '+esc(S.rel.noun)+'</h3>'+
-        '<div class="path">'+nodes+'</div>'+
-        '<div class="block"><small>Suggested next step</small><p>'+esc(nextStep(S.rel,S.stage))+'</p></div></div>'+
-        '<p class="foot">Let’s Connect remembers this for you.</p></div>';
-      el.firstChild.appendChild(cta("See what you just felt →", function(){go(9)}));
-    },
-    /* 9 final */
-    function(el){
-      var ref = "demo_" + [S.place.k,S.blocker.k,S.sam.k,S.stall.k,S.rel.k,S.stage.k].join("-");
-      var ios = "https://apps.apple.com/app/lc-lets-connect/id"+IOS_ID+"?ct=onboard_demo&pt="+"";
-      ios = "https://apps.apple.com/app/lc-lets-connect/id"+IOS_ID+"?ct="+encodeURIComponent("onboard_demo");
-      var android = "https://play.google.com/store/apps/details?id="+ANDROID_PKG+"&referrer="+
-        encodeURIComponent("utm_source=website&utm_medium=onboard_demo&utm_content="+ref);
-      el.innerHTML = '<div class="screen"><p class="eyebrow">You just tried it</p>'+
-        '<h1>You’ve felt a calming nudge, a conversation save, and a <em>connection plan.</em></h1>'+
-        '<ul class="summary">'+
-          '<li><strong>Your blocker:</strong> “'+esc(S.blocker.label)+'” → the app sends a nudge before you approach.</li>'+
-          '<li><strong>Your stall move:</strong> '+esc(S.stall.label.toLowerCase())+' → one tap, one line.</li>'+
-          '<li><strong>Your '+esc(S.rel.noun)+':</strong> tracked from “'+PATH[S.stage.idx]+'” toward “Friend.”</li>'+
-        '</ul>'+
-        '<p class="eyebrow" style="margin-top:22px">Waiting for you in the app</p>'+
-        '<div class="locked-grid">'+
-          '<div class="lock"><span class="ic">🔒</span><div><b>Real-world activities</b><small>Hands-on missions to try with strangers, with help from the app.</small></div></div>'+
-          '<div class="lock"><span class="ic">🔒</span><div><b>Conversation Gym</b><small>Build your social muscle anytime, anywhere.</small></div></div>'+
-          '<div class="lock"><span class="ic">🔒</span><div><b>Your daily nudge</b><small>A small push, tuned to what stops you.</small></div></div>'+
-        '</div>'+
-        '<div class="stores">'+
-          '<a class="cta" data-track="cta_ios" href="'+ios+'">Continue in the app · iPhone</a>'+
-          '<a class="cta ghost" data-track="cta_android" href="'+android+'">Continue in the app · Android</a>'+
-        '</div>'+
-        '<div class="qrs">'+
-          '<figure><img src="'+QR_IOS+'" alt="QR code for iPhone" onerror="this.parentNode.style.display=\'none\'">iPhone &amp; iPad</figure>'+
-          '<figure><img src="'+QR_ANDROID+'" alt="QR code for Android" onerror="this.parentNode.style.display=\'none\'">Android</figure>'+
-        '</div>'+
-        '<p class="proof"><b>89%</b> of the time, users said they felt less lonely after doing a suggested task.</p></div>';
-      track("demo_complete",{profile:ref});
+      var sc = document.querySelector(".phone .scrn"); if (sc) sc.scrollTop = 0;
     }
-  ];
+    document.querySelectorAll(".h-chip").forEach(function(c){ c.onclick = function(){ show(c.dataset.g); vibrate(); track("demo_guide_tab",{guide:c.dataset.g}); }; });
+    show(S.guide);
+    scr.appendChild(cta("Last level", function(){ go(7); }));
+  };
 
-  /* ---------- engine ---------- */
-  function render(){
-    SCREENS[step]($stage);
-    $bar.style.width = Math.round(step/(SCREENS.length-1)*100)+"%";
-    $back.classList.toggle("on", step>0 && step<SCREENS.length-1);
-    window.scrollTo({top:0});
+  /* 7 — round 3, question 1 */
+  SCREENS[7] = function(el){
+    el.innerHTML = '<div class="scr">'+sayRow("last one. this is the fun bit","hi")+
+      '<h1 class="q">Who would you love to know better?</h1>'+optsHtml(PEOPLE.map(function(p){return {k:p.k,icon:p.icon,label:p.label};}))+'</div>';
+    bindOpts(el, PEOPLE, "r3q1", function(o){ S.who = o; go(8); });
+  };
+
+  /* 8 — round 3, question 2 */
+  SCREENS[8] = function(el){
+    el.innerHTML = '<div class="scr">'+sayRow("no wrong answers","hi")+
+      '<h1 class="q">Where are you two right now?</h1>'+optsHtml(WHERE.map(function(w,i){return {k:w.k,icon:["👋","💬","🫶","🎲"][i],label:w.label,tag:w.tag};}))+'</div>';
+    bindOpts(el, WHERE, "r3q2", function(o){ S.where = o; go(9); });
+  };
+
+  /* 9 — round 3 reveal: Your connection */
+  function trailSvg(active){
+    var pts = [[40,34],[160,34],[280,34],[280,116],[160,116],[40,116]];
+    var s = '<svg class="f-trail" viewBox="0 0 320 156" role="img" aria-label="Six stages from Small Talk to Hygge">'+
+      '<path d="M40 34 H280 A41 41 0 0 1 280 116 H40" fill="none" stroke="#9DBFA3" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>';
+    pts.forEach(function(p,i){
+      var done = i < active, now = i === active;
+      s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(now?14:10)+'" fill="'+(done||now?"#286B42":"#F5F7F0")+'" stroke="'+(now?"#FFB52E":"#286B42")+'" stroke-width="'+(now?5:3)+'"/>';
+      if (done) s += '<path d="M'+(p[0]-4)+' '+p[1]+' l3 3.5 l6 -7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += '<text x="'+p[0]+'" y="'+(p[1]+(now?33:30))+'" text-anchor="middle" font-size="11.5" font-weight="'+(now?800:500)+'" fill="'+(now?"#14231B":"#54735A")+'" font-family="Roboto,Arial,sans-serif">'+STAGE_NAMES[i]+'</text>';
+    });
+    var a = pts[active];
+    s += '<text x="'+a[0]+'" y="'+(a[1]-24)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#B26A00" font-family="Caveat,cursive">you are here</text></svg>';
+    return s;
   }
-  function go(i){ step=i; track("demo_step",{step:i}); render(); }
-  $back.onclick = function(){ if(step>0) { step = step===5 ? 4 : step-1; render(); } };
+  SCREENS[9] = function(el){
+    var p = S.who, w = S.where;
+    var inner = '<div class="f-bar">Your connection</div>'+
+      '<div class="f-card"><div class="av">'+p.initial+'</div><h4>Your '+esc(p.noun)+'</h4><p>'+w.tag+'</p></div>'+
+      trailSvg(w.idx)+
+      '<div class="f-next"><small>Next up</small><p>'+esc(w.task)+'</p></div>'+
+      '<button class="f-cont" id="cont" type="button">Continue this connection</button>'+
+      '<div class="f-h">Your story so far</div><div class="f-sub">Little moments that helped this connection grow.</div>'+
+      '<div class="f-empty">Your first interaction with this person will appear here.</div>';
+    el.innerHTML = '<div class="scr">'+sayRow("this is where it all gets remembered.","hi")+phoneHtml(inner,"cream","Friends")+'</div>';
+    var scr = el.firstChild;
+    document.getElementById("cont").onclick = function(){ burst(this,70); vibrate(); toast("Your next mission opens in the app"); track("demo_continue_tap"); };
+    scr.appendChild(cta("See your card", function(){ go(10); }, "nudge"));
+  };
+
+  /* 10 — finale */
+  SCREENS[10] = function(el){
+    var m = MISSIONS[S.mission], g = GUIDES[S.guide], p = S.who, w = S.where, arch = (S.silence || SILENCE[0]).arch;
+    var ref = "demo_" + [m.k, (S.silence||SILENCE[0]).k, p.k, w.k].join("-");
+    var ios = "https://apps.apple.com/app/lc-lets-connect/id"+IOS_ID+"?ct=onboard_demo";
+    var android = "https://play.google.com/store/apps/details?id="+ANDROID_PKG+"&referrer="+encodeURIComponent("utm_source=website&utm_medium=onboard_demo&utm_content="+ref);
+    el.innerHTML = '<div class="scr">'+
+      '<h1 class="q" style="text-align:center">You survived all 3.</h1>'+
+      '<div class="card"><div class="c-top"><div class="bob">'+pip("party",86)+'</div><div><span class="hand">your starter type</span><h2>'+esc(arch)+'</h2></div></div>'+
+        '<ul class="stamps">'+
+          '<li><i>'+m.icon+'</i><div><small>first mission</small><b>'+esc(m.short)+'</b></div></li>'+
+          '<li><i>'+g.icon+'</i><div><small>cheat sheet</small><b>'+esc(g.title)+'</b></div></li>'+
+          '<li><i>'+p.icon+'</i><div><small>your person</small><b>'+esc(p.noun.charAt(0).toUpperCase()+p.noun.slice(1))+', '+esc(w.tag)+'</b></div></li>'+
+        '</ul></div>'+
+      '<div class="go"><h3>Your first mission is waiting in the app.</h3>'+
+        '<a class="cta" data-track="cta_ios" href="'+ios+'">Continue on iPhone</a>'+
+        '<a class="cta light" data-track="cta_android" href="'+android+'">Continue on Android</a>'+
+        '<div class="qrs"><figure><img src="/qr/ios.png" alt="QR code for iPhone" onerror="this.parentNode.style.display=\'none\'">iPhone</figure><figure><img src="/qr/android.png" alt="QR code for Android" onerror="this.parentNode.style.display=\'none\'">Android</figure></div>'+
+        '<div class="proof"><b>89%</b> felt less lonely after a suggested task</div>'+
+        '<button class="again" id="again" type="button">play again</button></div></div>';
+    document.getElementById("again").onclick = function(){ reset(); go(0); };
+    track("demo_complete",{profile:ref});
+    setTimeout(function(){ burst(el.querySelector(".card"), 160); }, 350);
+  };
+
+  /* ============ engine ============ */
+  var THEMES = ["intro","r1","r1","r1","r2","r2","r2","r3","r3","r3","end"];
+  function render(){
+    cleanups.forEach(function(f){ try{f();}catch(e){} }); cleanups = [];
+    document.body.setAttribute("data-theme", THEMES[step]);
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute("content", {intro:"#FFD84D",r1:"#B8F4CE",r2:"#FF8A73",r3:"#B7A6FF",end:"#2BC36A"}[THEMES[step]]);
+    SCREENS[step]($stage);
+    var inGame = step >= 1 && step <= 9, pct = step === 10 ? 100 : Math.max(0,(step-1))/9*100;
+    $trail.classList.toggle("off", !inGame);
+    $fill.style.width = pct + "%";
+    $rider.style.left = Math.min(96, Math.max(3, pct)) + "%";
+    $rider.innerHTML = pip("hi", 38);
+    document.querySelectorAll(".trail .stop").forEach(function(s,i){ s.classList.toggle("hit", pct >= (i+1)*33.3 - 1); });
+    $back.classList.toggle("on", step > 0 && step < 10);
+    window.scrollTo(0,0);
+  }
+  function go(i){ step = i; track("demo_step",{step:i}); render(); }
+  $back.onclick = function(){ if (step > 0){ if (step <= 1) step = 0; else step = step - 1; render(); } };
   render();
 })();
 </script>
