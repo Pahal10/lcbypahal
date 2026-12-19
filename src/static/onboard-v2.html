@@ -89,9 +89,6 @@
   @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
 
   /* ---------- Pip + speech ---------- */
-  .pip{display:block;overflow:visible}
-  .pip .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
-  @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
   .bob{animation:bob 3.2s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
   .say{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
@@ -103,8 +100,6 @@
   .q{font-size:clamp(32px,9.4vw,50px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variation-settings:"wdth" 80;text-wrap:balance;color:#fff}
   .q.mid{font-size:clamp(27px,7.6vw,40px);line-height:1.04}
   .hand{font:700 26px/1.05 var(--hand);color:var(--mint)}
-  .eyebrow{font:700 12px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--mint);opacity:.9}
-  .sub{color:rgba(239,252,244,.72);font-size:16px;line-height:1.4;max-width:30ch}
 
   /* ---------- answers ---------- */
   .opts{display:grid;gap:11px}
@@ -220,6 +215,18 @@
   .phone{border:1px solid rgba(255,255,255,.28);background:#04120d;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(43,195,106,.22)}
   .phone .notch{background:#04120d}
 
+  .mascot{display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35));user-select:none;-webkit-user-drag:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .storybox{position:relative;width:min(100%,340px);height:300px;margin:0 auto}
+  .storybox .bob{position:absolute;left:0;bottom:0}
+  .bubble.tell{position:absolute;right:0;top:6px;width:62%;max-width:none;padding:16px 18px 18px;border-radius:26px;text-align:center;font:700 34px/1.02 var(--hand)}
+  .bubble.tell:after{content:"";position:absolute;left:-9px;bottom:30px;width:18px;height:18px;transform:rotate(45deg);background:rgba(255,255,255,.14);border-left:1px solid var(--line);border-bottom:1px solid var(--line);border-bottom-left-radius:4px}
+  .arrowbtn{align-self:center;width:60px;height:60px;margin-bottom:6px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font-size:32px;display:grid;place-items:center;padding:0;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+  .arrowbtn span{display:block;animation:nudgeR 1.4s ease-in-out infinite}
+  @keyframes nudgeR{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}
+  .gym-head{display:flex;flex-direction:column;gap:2px}
+  .gym-q{font-size:21px;line-height:1.2;font-weight:700;color:#fff}
+
   /* ---------- finale + segments ---------- */
   .card{position:relative;border-radius:28px;padding:20px 18px 18px;overflow:hidden;
     background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid var(--line);
@@ -315,12 +322,6 @@
     {k:"atm",    icon:"🏧", short:"Ask where the ATM is",            full:"Ask someone if there's an ATM nearby"}
   ];
 
-  var SILENCE = [
-    {k:"blank", icon:"🫥", label:"Go totally blank",                      guide:"keep",     arch:"The Brain-Buffering Charmer"},
-    {k:"nod",   icon:"😅", label:"Nod and say “cool”",                    guide:"interest", arch:"The Friendly Nodder"},
-    {k:"exit",  icon:"🏃", label:"Look for the exit",                     guide:"exit",     arch:"The Smooth Escape Artist"},
-    {k:"weird", icon:"🤦", label:"Say something weird, then replay it",   guide:"recover",  arch:"The Lovable Overthinker"}
-  ];
   var GUIDES = {
     keep:{icon:"💬", title:"Keep a conversation going",
       situation:"They answered you, and now your mind is blank.",
@@ -374,7 +375,7 @@
   /* ============ state ============ */
   var S = {};
   var cleanups = [], curKey = "start";
-  function reset(){ var m = S.muted; S = {muted: !!m, path:null, mission:0, doneTask:false, silence:null, guide:"keep", who:null, where:null, seen:{}}; }
+  function reset(){ var m = S.muted; S = {muted: !!m, path:null, mission:0, doneTask:false, guide:"keep", sawHelp:false, who:null, where:null, seen:{}}; }
   reset();
   var $stage = document.getElementById("stage");
 
@@ -394,36 +395,12 @@
     clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 1500);
   }
 
-  /* ============ Pip, the sprout blob ============ */
-  function pip(mood, size, fill, sprout){
-    fill = fill || "#B8F4CE"; mood = mood || "hi"; if (sprout === undefined) sprout = true;
-    var eyeR = mood === "wow" ? 10 : 7.5;
-    var eyes = '<g class="eyes"><circle cx="44" cy="58" r="'+eyeR+'" fill="'+INK+'"/><circle cx="76" cy="58" r="'+eyeR+'" fill="'+INK+'"/>'+
-      '<circle cx="'+(46.5)+'" cy="'+(55)+'" r="'+(mood==="wow"?3.4:2.4)+'" fill="#fff"/><circle cx="'+(78.5)+'" cy="'+(55)+'" r="'+(mood==="wow"?3.4:2.4)+'" fill="#fff"/></g>';
-    var mouth = {
-      hi:   '<path d="M46 78 Q60 92 74 78" stroke="'+INK+'" stroke-width="4.5" stroke-linecap="round" fill="none"/>',
-      worry:'<path d="M45 86 Q52.5 77 60 86 T75 86" stroke="'+INK+'" stroke-width="4.5" stroke-linecap="round" fill="none"/>',
-      wow:  '<ellipse cx="60" cy="84" rx="8" ry="10" fill="'+INK+'"/>',
-      party:'<path d="M43 74 Q60 104 77 74 Z" fill="'+INK+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M52 90 Q60 83 68 90 Q60 97 52 90Z" fill="#FF8A73"/>'
-    }[mood];
-    var extra = "";
-    if (mood === "worry") extra = '<path d="M101 28 C94 42 94 52 101 54 C108 52 108 42 101 28Z" fill="#8EC9FF" stroke="'+INK+'" stroke-width="3"/>';
-    var top = "";
-    if (mood === "party") top = '<path d="M40 10 L60 -30 L80 10Z" fill="#FF8A73" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><path d="M46 -2 L74 -2" stroke="#FFD84D" stroke-width="5"/><circle cx="60" cy="-32" r="6" fill="#FFD84D" stroke="'+INK+'" stroke-width="3"/>';
-    else if (sprout) top = '<path d="M60 11 C60 0 56 -8 52 -14" stroke="'+INK+'" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 -14 C42 -20 32 -14 30 -6 C40 -4 48 -8 52 -14Z" fill="#2BC36A" stroke="'+INK+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M54 -12 C60 -24 72 -26 78 -20 C74 -12 64 -8 54 -12Z" fill="#6EE29A" stroke="'+INK+'" stroke-width="3.5" stroke-linejoin="round"/>';
-    return '<svg class="pip" viewBox="-12 -40 144 164" width="'+size+'" height="'+(size*164/144)+'" aria-hidden="true">'+
-      '<path d="M60 10 C90 8 114 30 114 62 C114 94 92 116 60 116 C28 116 6 94 6 62 C6 30 30 12 60 10Z" fill="'+fill+'" stroke="'+INK+'" stroke-width="4.5" stroke-linejoin="round"/>'+
-      '<ellipse cx="31" cy="74" rx="8" ry="5" fill="#FF9EC7" opacity=".85"/><ellipse cx="89" cy="74" rx="8" ry="5" fill="#FF9EC7" opacity=".85"/>'+
-      eyes+mouth+extra+top+'</svg>';
+  /* ============ the mascot (polar bear) ============ */
+  var BEAR = "/mascot/lc-bear.webp";
+  function mascot(mood, size){
+    var h = Math.round((size || 84) * 1.25);
+    return '<img class="mascot" src="'+BEAR+'" alt="" aria-hidden="true" height="'+h+'" style="height:'+h+'px;width:auto">';
   }
-  function face(i, color, kind){
-    var base = '<circle cx="20" cy="20" r="17" fill="'+color+'" stroke="'+INK+'" stroke-width="2.6"/>';
-    var inner = kind === "busy"
-      ? '<path d="M5 21 C5 4 35 4 35 21" stroke="'+INK+'" stroke-width="3" fill="none"/><circle cx="5.5" cy="23" r="4.2" fill="'+INK+'"/><circle cx="34.5" cy="23" r="4.2" fill="'+INK+'"/><path d="M13 21h5M22 21h5" stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round"/><path d="M15 29h10" stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round"/>'
-      : '<circle cx="14.5" cy="18" r="2.5" fill="'+INK+'"/><circle cx="25.5" cy="18" r="2.5" fill="'+INK+'"/><path d="M13 25 Q20 32 27 25" stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round" fill="none"/>';
-    return '<svg viewBox="0 0 40 40" style="animation-delay:'+(i*90)+'ms" aria-hidden="true">'+base+inner+'</svg>';
-  }
-
   /* ============ confetti ============ */
   var cv = document.getElementById("confetti"), cx = cv.getContext("2d"), parts = [], raf = 0, dpr = 1;
   function fit(){ dpr = Math.min(window.devicePixelRatio||1, 2); cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; }
@@ -453,7 +430,7 @@
 
   /* ============ building blocks ============ */
   function sayRow(bubbleHtml, mood, pipHtml){
-    return '<div class="say"><div class="bubble">'+bubbleHtml+'</div><div class="bob" id="pipbox">'+(pipHtml || pip(mood||"hi", 84))+'</div></div>';
+    return '<div class="say"><div class="bubble">'+bubbleHtml+'</div><div class="bob" id="pipbox">'+(pipHtml || mascot(mood||"hi", 84))+'</div></div>';
   }
   function optsHtml(list, cls){
     return '<div class="opts '+(cls||"")+'">'+list.map(function(o,i){
@@ -568,7 +545,7 @@
     cfg = cfg || {};
     var c = CLIPS[key], finished = false, adv = 0, hotEl = null, tapEl = null;
     curClip = c;
-    el.innerHTML = '<div class="scr clipscr'+(cfg.hot ? " bottom" : "")+'"><div class="ask" id="ask" hidden></div></div>';
+    el.innerHTML = '<div class="scr clipscr'+(cfg.hot || cfg.bottom ? " bottom" : "")+'"><div class="ask" id="ask" hidden></div></div>';
     var ask = el.querySelector("#ask");
 
     function showTap(){
@@ -599,6 +576,7 @@
       if (cfg.ask){
         if (cfg.dim !== false) $vst.classList.add("dim");
         ask.hidden = false; cfg.ask(ask);
+        if (!cfg.noReplay){
         var rp = document.createElement("button"); rp.type = "button"; rp.className = "again"; rp.textContent = "\u21BB watch again";
         rp.onclick = function(){
           ask.hidden = true; $vst.classList.remove("dim");
@@ -606,6 +584,7 @@
           finished = false; track("ob2_replay",{clip:key}); start();
         };
         ask.appendChild(rp);
+        }
       }
     }
     function start(){
@@ -638,29 +617,27 @@
     {k:"b", icon:"\uD83D\uDCAA", label:"\u2026what if you could build your social muscle beforehand?",     go:"segB"},
     {k:"c", icon:"\uD83D\uDCB8", label:"\u2026what if you got paid to make friends?",                      go:"segC"}
   ];
+  /* same shape as LCExercise in the app: scenario, question, options with a response and its feedback */
   var GYM = {
-    cat:"Starting",
-    scene:"You're waiting for coffee next to someone wearing a band t-shirt you recognize.",
-    opts:[
-      {k:"fan",   icon:"\uD83C\uDFB8", label:"\u201CIs that from their last tour? I love that band.\u201D", good:true,
-        fb:"Specific, friendly and easy to answer. A comment on something they chose to wear invites a story."},
-      {k:"hi",    icon:"\uD83D\uDC4B", label:"\u201CHi.\u201D (then silence)", good:false,
-        fb:"Warm, but it gives them nothing to respond to. Pair the hello with a small observation or question."},
-      {k:"phone", icon:"\uD83D\uDCF1", label:"Look at your phone and say nothing", good:false,
-        fb:"Totally human, and exactly what reps in the Gym train you out of. The first line gets easier each time."}
+    id:12, category:"Keeping it going", title:"The Follow-up",
+    scenario:"Someone tells you they recently started learning guitar.",
+    question:"What response shows genuine curiosity?",
+    options:[
+      {response:"What made you want to learn guitar?", feedback:"You ask about the motivation behind the hobby, which often leads to a more personal answer."},
+      {response:"What kind of music are you hoping to play?", feedback:"This helps them imagine their goal and gives you a natural topic to explore."},
+      {response:"How is it going so far? I imagine the beginning is a little painful.", feedback:"You show interest while adding a relatable observation that can make them smile."},
+      {response:"I tried learning an instrument once and discovered I have very little patience. How are you finding it?", feedback:"Sharing a small personal story makes the question feel less like an interview."}
     ]
   };
 
   /* ============ screens ============ */
   var SCREENS = {};
 
-  /* start: aurora + play. The tap is also what lets the sound play. */
+  /* start: the mascot introduces the story. The play tap is also what lets the sound play. */
   SCREENS.start = function(el){
     el.innerHTML = '<div class="scr start">'+
-      '<div class="bob">'+pip("hi",92)+'</div>'+
-      '<span class="eyebrow">A 60-second story</span>'+
-      '<h1 class="q">Watch one<br>awkward night.</h1>'+
-      '<p class="sub">Tap through it. Sound on for the full effect.</p>'+
+      '<h1 class="sr">Let\u2019s Connect: a short story you can tap through</h1>'+
+      '<div class="storybox"><div class="bubble tell">Let me tell you a story</div><div class="bob">'+mascot("hi",190)+'</div></div>'+
       '<button type="button" class="playbtn" id="play" aria-label="Play the story">\u25B6</button>'+
       '<button class="again" id="nosound" type="button">start without sound</button></div>';
     document.getElementById("play").onclick = function(){ vibrate(); track("ob2_start",{sound:!S.muted}); go("party"); };
@@ -709,7 +686,6 @@
       if (S.doneTask) return; S.doneTask = true; vibrate();
       done.textContent = "Nice! 1 down"; done.disabled = true;
       document.getElementById("s1").classList.add("on");
-      document.getElementById("pipbox").innerHTML = pip("party",84);
       burst(done, 120); toast("Mission done");
       track("ob2_done_tap");
       plain.remove();
@@ -719,19 +695,21 @@
     scr.appendChild(plain);
   };
 
-  /* clip 5 (the freeze) -> "in the silence, you..." */
-  SCREENS.freeze = function(el){ playScreen(el, "freeze", {advance:"freezeQ", hold:900}); };
-
-  SCREENS.freezeQ = function(el){
-    el.innerHTML = '<div class="scr">'+sayRow("be honest. nobody\u2019s watching","worry")+
-      '<h1 class="q">So in the silence, you\u2026</h1>'+optsHtml(SILENCE.map(function(s){return {k:s.k,icon:s.icon,label:s.label};}))+'</div>';
-    bindOpts(el, SILENCE, "q_silence", function(o){ S.silence = o; S.guide = o.guide; go("quick"); });
+  /* clip 5 (the freeze) -> a continue arrow on the last frame */
+  SCREENS.freeze = function(el){
+    playScreen(el, "freeze", {dim:false, bottom:true, noReplay:true, ask:function(a){
+      var b = document.createElement("button"); b.type = "button"; b.className = "arrowbtn"; b.setAttribute("aria-label","Continue");
+      b.innerHTML = "<span>\u2192</span>";
+      b.onclick = function(){ vibrate(); track("ob2_continue_freeze"); go("quick"); };
+      a.appendChild(b);
+    }});
   };
 
   /* clip 6 (quick help) -> the real Quick Help screen */
   SCREENS.quick = function(el){ playScreen(el, "quick", {advance:"help", hold:600}); };
 
   SCREENS.help = function(el){
+    S.sawHelp = true; S.guide = "keep";
     var inner = '<div class="h-chips" id="chips">'+GUIDE_ORDER.map(function(k){return '<button type="button" class="h-chip" data-g="'+k+'" aria-label="'+esc(GUIDES[k].title)+'">'+GUIDES[k].icon+'</button>';}).join("")+'</div><div id="gbody"></div>';
     el.innerHTML = '<div class="scr">'+sayRow("good news: there\u2019s a cheat sheet for that.","hi")+phoneHtml(inner,"emerald","Help")+'</div>';
     var scr = el.firstChild;
@@ -821,20 +799,19 @@
     backToList(el.firstChild);
   };
 
-  /* segment b: a taste of the Conversation Gym */
+  /* segment b: one real exercise from the Conversation Gym */
   SCREENS.segB = function(el){
+    var list = GYM.options.map(function(o,i){ return {k:"abcd".charAt(i), icon:"ABCD".charAt(i), label:o.response, i:i}; });
     el.innerHTML = '<div class="scr">'+sayRow("one rep. no pressure.","hi")+
-      '<h1 class="q mid">Conversation Gym</h1>'+
-      '<div class="gym-scene"><small>'+esc(GYM.cat)+'</small>'+esc(GYM.scene)+' What do you do?</div>'+
-      optsHtml(GYM.opts.map(function(o){return {k:o.k,icon:o.icon,label:o.label};}))+'</div>';
+      '<div class="gym-head"><span class="hand">'+esc(GYM.category)+'</span><h1 class="q mid">'+esc(GYM.title)+'</h1></div>'+
+      '<div class="gym-scene"><small>Scenario</small>'+esc(GYM.scenario)+'</div>'+
+      '<h2 class="gym-q">'+esc(GYM.question)+'</h2>'+optsHtml(list)+'</div>';
     var scr = el.firstChild;
-    bindOpts(el, GYM.opts, "seg_b_gym", function(o){
-      var box = scr.querySelector(".opts");
-      var fb = document.createElement("div"); fb.className = "fb"+(o.good?"":" try");
-      fb.innerHTML = '<b>'+(o.good?"Nice rep.":"Good try.")+'</b>'+esc(o.fb);
-      box.after(fb);
-      document.getElementById("pipbox").innerHTML = pip(o.good ? "party" : "hi", 84);
-      if (o.good) burst(fb, 90);
+    bindOpts(el, list, "seg_b_gym", function(o){
+      var fb = document.createElement("div"); fb.className = "fb";
+      fb.innerHTML = '<b>Why this works</b>'+esc(GYM.options[o.i].feedback);
+      scr.querySelector(".opts").after(fb);
+      burst(fb, 70);
       var more = document.createElement("p"); more.className = "hand"; more.style.textAlign = "center";
       more.textContent = "50 scenarios in 5 categories: Starting, Keeping it going, Common ground, Deeper connection, Friendship.";
       scr.appendChild(more); backToList(scr);
@@ -860,17 +837,16 @@
   /* finale */
   SCREENS.end = function(el){
     var m = MISSIONS[S.mission], g = GUIDES[S.guide], p = S.who, w = S.where;
-    var arch = S.silence ? S.silence.arch : null;
-    var cap = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); };
+        var cap = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); };
     var stamps = [], parts = [];
     if (S.doneTask){ stamps.push([m.icon,"first mission",m.short]); parts.push(m.k); }
-    if (S.silence){ stamps.push([g.icon,"cheat sheet",g.title]); parts.push(S.silence.k); }
+    if (S.sawHelp){ stamps.push([g.icon,"cheat sheet",g.title]); parts.push(S.guide); }
     if (p && w){ stamps.push([p.icon,"your person",cap(p.noun)+", "+w.tag]); parts.push(p.k, w.k); }
     parts.unshift(S.path || "skip");
     var ref = "ob2_" + parts.join("-");
     var ios = "https://apps.apple.com/app/lc-lets-connect/id"+IOS_ID+"?ct=onboard_v2";
     var android = "https://play.google.com/store/apps/details?id="+ANDROID_PKG+"&referrer="+encodeURIComponent("utm_source=website&utm_medium=onboard_v2&utm_content="+ref);
-    var card = '<div class="card"><div class="c-top"><div class="bob">'+pip("party",86)+'</div><div><span class="hand">'+(arch?"your starter type":"you\u2019re ready")+'</span><h2>'+esc(arch || "Your first mission is one tap away")+'</h2></div></div>'+
+    var card = '<div class="card"><div class="c-top"><div class="bob">'+mascot("party",86)+'</div><div><span class="hand">'+"you\u2019re ready"+'</span><h2>'+"Your first mission is one tap away"+'</h2></div></div>'+
       (stamps.length ? '<ul class="stamps">'+stamps.map(function(s){return '<li><i>'+s[0]+'</i><div><small>'+s[1]+'</small><b>'+esc(s[2])+'</b></div></li>';}).join("")+'</ul>' : '')+'</div>';
     el.innerHTML = '<div class="scr">'+
       '<h1 class="q" style="text-align:center">'+(S.path === "yes" ? "Next time, you won\u2019t freeze." : "Ready when you are.")+'</h1>'+card+
@@ -886,7 +862,7 @@
   };
 
   /* ============ engine ============ */
-  var THEMES = {start:"intro",party:"intro",notif:"intro",popup:"r1",nudges:"r1",task:"r1",freeze:"r2",freezeQ:"r2",quick:"r2",help:"r2",after:"r3",hub:"r3",segA:"r3",segA2:"r3",segA3:"r3",segB:"r3",segC:"r3",end:"end"};
+  var THEMES = {start:"intro",party:"intro",notif:"intro",popup:"r1",nudges:"r1",task:"r1",freeze:"r2",quick:"r2",help:"r2",after:"r3",hub:"r3",segA:"r3",segA2:"r3",segA3:"r3",segB:"r3",segC:"r3",end:"end"};
   var THEME_COLOR = {intro:"#0B3B2A",r1:"#0B3B2A",r2:"#0B3B2A",r3:"#0B3B2A",end:"#0B3B2A"};
   function render(){
     cleanups.forEach(function(f){ try{f();}catch(e){} }); cleanups = [];
