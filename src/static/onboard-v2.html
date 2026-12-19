@@ -78,12 +78,14 @@
   body.cinema .snd{display:grid}
 
   /* ---------- frame ---------- */
-  .wrap{position:relative;z-index:2;max-width:600px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+  .wrap{position:relative;z-index:2;padding:calc(12px + env(safe-area-inset-top)) clamp(18px,4vw,56px) calc(36px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
   header{display:flex;align-items:center;justify-content:space-between;height:40px;position:relative;z-index:3}
-  .logo{font-weight:800;font-size:19px;letter-spacing:-.02em;color:#fff;text-decoration:none;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+  .logo span{color:var(--mint)}
+  .logo{font-weight:800;font-size:clamp(20px,2.3vw,26px);letter-spacing:-.02em;color:#fff;text-decoration:none;text-shadow:0 1px 12px rgba(0,0,0,.4)}
   .skip{font-size:14px;font-weight:600;color:#fff;opacity:.7;text-underline-offset:3px;text-shadow:0 1px 12px rgba(0,0,0,.4)}
   .skip:hover{opacity:1}
-  main{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:2vh 0 10px}
+  main{flex:1;width:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-start;padding:2vh 0 10px}
+  body.start main{max-width:none}
   .scr{display:flex;flex-direction:column;gap:18px;animation:enter .5s cubic-bezier(.2,1.1,.4,1) both}
   @keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
@@ -217,10 +219,43 @@
 
   .mascot{display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35));user-select:none;-webkit-user-drag:none}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .storybox{position:relative;width:min(100%,340px);height:300px;margin:0 auto}
-  .storybox .bob{position:absolute;left:0;bottom:0}
-  .bubble.tell{position:absolute;right:0;top:6px;width:62%;max-width:none;padding:16px 18px 18px;border-radius:26px;text-align:center;font:700 34px/1.02 var(--hand)}
-  .bubble.tell:after{content:"";position:absolute;left:-9px;bottom:30px;width:18px;height:18px;transform:rotate(45deg);background:rgba(255,255,255,.14);border-left:1px solid var(--line);border-bottom:1px solid var(--line);border-bottom-left-radius:4px}
+  /* ---------- first screen ---------- */
+  .startbg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;
+    background:radial-gradient(120% 95% at 22% 42%,#0A6E43 0%,#05583A 38%,#013A28 74%,#002B1F 100%)}
+  body.start .startbg{opacity:1;visibility:visible;transition:opacity .6s ease}
+  .startbg svg{position:absolute;inset:0;width:100%;height:100%}
+  .startbg .w-m{display:none}
+  .wave{animation:waveSlide 16s ease-in-out infinite alternate}
+  .wave.b{animation-duration:21s;animation-delay:-6s}
+  @keyframes waveSlide{from{transform:translate(-1.2%,.8%)}to{transform:translate(1.2%,-.8%)}}
+  .startbg .d{position:absolute;width:3px;height:3px;border-radius:50%;background:#9BF7C6;box-shadow:0 0 8px 2px rgba(140,245,192,.65);opacity:.6;animation:tw 5s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15}50%{opacity:.8}}
+  @media (max-aspect-ratio:1/1){.startbg .w-d{display:none}.startbg .w-m{display:block}}
+
+  .scr.start{flex:1;align-items:center;justify-content:space-evenly;gap:0;padding:0;animation:none}
+  .hero{display:flex;flex-direction:column;align-items:center;width:100%;gap:clamp(18px,3.4vh,34px)}
+  .bubble.tell{position:relative;align-self:flex-end;margin-right:2%;max-width:none;width:min(76%,350px);padding:16px 14px 22px;border-radius:30px;text-align:center;white-space:nowrap;
+    font:700 clamp(26px,7.4vw,42px)/1.08 var(--hand);
+    background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.32);
+    box-shadow:0 14px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+  .bubble.tell:after{content:"";position:absolute;left:46%;bottom:-10px;width:20px;height:20px;transform:rotate(45deg);border-radius:0 0 5px 0;
+    background:rgba(255,255,255,.11);border-right:1px solid rgba(255,255,255,.32);border-bottom:1px solid rgba(255,255,255,.32)}
+  .bearwrap{position:relative;isolation:isolate;display:inline-block}
+  .bearwrap .mascot{height:clamp(210px,31vh,340px)!important;width:auto;filter:drop-shadow(0 12px 20px rgba(0,20,12,.45))}
+  .bearwrap .bob{animation-duration:4.2s}
+  .sparks{position:absolute;left:-17%;top:4%;width:30%;height:auto;overflow:visible;filter:drop-shadow(0 0 7px rgba(120,255,190,.8));animation:tw 3s ease-in-out infinite}
+  .floor{position:absolute;z-index:-1;left:50%;bottom:-3px;width:175%;height:44px;transform:translateX(-50%);filter:blur(6px);
+    background:radial-gradient(ellipse at center,rgba(175,255,215,.55) 0,rgba(90,220,150,.22) 42%,transparent 72%)}
+  .startctl{display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:clamp(6px,3vh,36px)}
+  .startctl .again{font-size:clamp(23px,5.6vw,30px);color:#fff;opacity:.92}
+  .startctl .playbtn{width:clamp(88px,12vh,104px);height:clamp(88px,12vh,104px)}
+  @media (min-aspect-ratio:1/1) and (min-width:700px){
+    .hero{flex-direction:row;align-items:flex-start;justify-content:center;gap:clamp(6px,1.6vw,26px)}
+    .bearwrap{order:1}
+    .bearwrap .mascot{height:clamp(260px,43vh,500px)!important}
+    .bubble.tell{order:2;align-self:flex-start;margin:clamp(0px,1vh,16px) 0 0;width:clamp(290px,29vw,470px);padding:clamp(16px,2.4vh,26px) 20px clamp(20px,3vh,32px);font-size:clamp(34px,3.7vw,58px)}
+    .bubble.tell:after{left:-9px;bottom:14px;border-radius:0 0 0 5px;border-right:0;border-bottom:1px solid rgba(255,255,255,.32);border-left:1px solid rgba(255,255,255,.32)}
+  }
   .arrowbtn{align-self:center;width:60px;height:60px;margin-bottom:6px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font-size:32px;display:grid;place-items:center;padding:0;box-shadow:0 12px 34px rgba(0,0,0,.35)}
   .arrowbtn span{display:block;animation:nudgeR 1.4s ease-in-out infinite}
   @keyframes nudgeR{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}
@@ -273,6 +308,29 @@
   <div class="vignette"></div><div class="grain"></div>
 </div>
 
+<div class="startbg" aria-hidden="true">
+  <svg class="w-d" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FE0A6" stop-opacity="0"/><stop offset=".5" stop-color="#52D394" stop-opacity=".5"/><stop offset="1" stop-color="#8CF0BC" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="gB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2FB578" stop-opacity="0"/><stop offset=".6" stop-color="#3FC88A" stop-opacity=".42"/><stop offset="1" stop-color="#7DE8B0" stop-opacity=".75"/></linearGradient>
+      <filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    </defs>
+    <path class="wave" d="M84 -4 C 96 16, 124 28, 166 22 L166 -4 Z" fill="url(#gA)" filter="url(#bl)"/>
+    <path class="wave b" d="M24 106 C 62 78, 118 62, 166 50 L166 106 Z" fill="url(#gB)" filter="url(#bl)"/>
+    <path class="wave b" d="M-4 70 C 28 62, 52 72, 78 84 L78 106 L-4 106 Z" fill="#3FBF86" opacity=".13" filter="url(#bl)"/>
+  </svg>
+  <svg class="w-m" viewBox="0 0 60 120" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="mA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FE0A6" stop-opacity="0"/><stop offset=".5" stop-color="#52D394" stop-opacity=".5"/><stop offset="1" stop-color="#8CF0BC" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="mB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2FB578" stop-opacity="0"/><stop offset=".6" stop-color="#3FC88A" stop-opacity=".4"/><stop offset="1" stop-color="#7DE8B0" stop-opacity=".7"/></linearGradient>
+      <filter id="bm" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    </defs>
+    <path class="wave" d="M20 -4 C 30 14, 44 24, 64 21 L64 -4 Z" fill="url(#mA)" filter="url(#bm)"/>
+    <path class="wave b" d="M-4 100 C 16 82, 38 72, 64 64 L64 124 L-4 124 Z" fill="url(#mB)" filter="url(#bm)"/>
+  </svg>
+  <i class="d" style="left:15%;top:36%"></i><i class="d" style="left:30%;top:62%;animation-delay:-2s"></i><i class="d" style="left:78%;top:68%;animation-delay:-3s"></i><i class="d" style="left:90%;top:38%;animation-delay:-1s"></i><i class="d" style="left:47%;top:14%;animation-delay:-4s"></i>
+</div>
+
 <div id="vstage">
   <canvas id="amb" width="48" height="27" aria-hidden="true"></canvas>
   <div id="vslot"></div>
@@ -281,7 +339,7 @@
 
 <div class="wrap">
   <header>
-    <a class="logo" href="/">Let's Connect</a>
+    <a class="logo" href="/">Let’s <span>Connect</span></a>
     <a class="skip" href="/#download" data-track="ob2_skip_to_download">Skip to download</a>
   </header>
   <main id="stage" aria-live="polite">
@@ -637,9 +695,17 @@
   SCREENS.start = function(el){
     el.innerHTML = '<div class="scr start">'+
       '<h1 class="sr">Let\u2019s Connect: a short story you can tap through</h1>'+
-      '<div class="storybox"><div class="bubble tell">Let me tell you a story</div><div class="bob">'+mascot("hi",190)+'</div></div>'+
-      '<button type="button" class="playbtn" id="play" aria-label="Play the story">\u25B6</button>'+
-      '<button class="again" id="nosound" type="button">start without sound</button></div>';
+      '<div class="hero">'+
+        '<div class="bubble tell">Let me tell you<br>a story</div>'+
+        '<div class="bearwrap">'+
+          '<svg class="sparks" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#9BF7C6" stroke-width="5.5" stroke-linecap="round"><path d="M40 6 L47 21"/><path d="M12 22 L30 31"/><path d="M8 47 L27 47"/></g></svg>'+
+          '<div class="bob">'+mascot("hi",240)+'</div><i class="floor"></i>'+
+        '</div>'+
+      '</div>'+
+      '<div class="startctl">'+
+        '<button type="button" class="playbtn" id="play" aria-label="Play the story with sound">\u25B6</button>'+
+        '<button class="again" id="nosound" type="button">start without sound</button>'+
+      '</div></div>';
     document.getElementById("play").onclick = function(){ vibrate(); track("ob2_start",{sound:!S.muted}); go("party"); };
     document.getElementById("nosound").onclick = function(){ S.muted = true; vibrate(); track("ob2_start",{sound:false}); go("party"); };
     preload("party");
@@ -869,6 +935,7 @@
     var th = THEMES[curKey] || "intro";
     document.body.setAttribute("data-theme", th);
     document.body.classList.toggle("cinema", !!CINEMA[curKey]);
+    document.body.classList.toggle("start", curKey === "start");
     if (!CINEMA[curKey]){ curClip = null; placeHot = null; $vst.classList.remove("dim"); }
     var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute("content", THEME_COLOR[th]);
     SCREENS[curKey]($stage);
