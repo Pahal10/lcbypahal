@@ -14,6 +14,7 @@ import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as GoRouteImport } from './routes/go'
 import { Route as OfferRouteImport } from './routes/offer'
 import { Route as OnboardRouteImport } from './routes/onboard'
+import { Route as OnboardV2RouteImport } from './routes/onboard-v2'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -70,6 +71,11 @@ const OfferRoute = OfferRouteImport.update({
 const OnboardRoute = OnboardRouteImport.update({
   id: '/onboard',
   path: '/onboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardV2Route = OnboardV2RouteImport.update({
+  id: '/onboard-v2',
+  path: '/onboard-v2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -240,6 +246,7 @@ export interface FileRoutesByFullPath {
   '/go': typeof GoRouteWithChildren
   '/offer': typeof OfferRoute
   '/onboard': typeof OnboardRoute
+  '/onboard-v2': typeof OnboardV2Route
   '/pricing': typeof PricingRoute
   '/refund': typeof RefundRoute
   '/register': typeof RegisterRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByTo {
   '/go': typeof GoRouteWithChildren
   '/offer': typeof OfferRoute
   '/onboard': typeof OnboardRoute
+  '/onboard-v2': typeof OnboardV2Route
   '/pricing': typeof PricingRoute
   '/refund': typeof RefundRoute
   '/register': typeof RegisterRoute
@@ -319,6 +327,7 @@ export interface FileRoutesById {
   '/go': typeof GoRouteWithChildren
   '/offer': typeof OfferRoute
   '/onboard': typeof OnboardRoute
+  '/onboard-v2': typeof OnboardV2Route
   '/pricing': typeof PricingRoute
   '/refund': typeof RefundRoute
   '/register': typeof RegisterRoute
@@ -360,6 +369,7 @@ export interface FileRouteTypes {
     | '/go'
     | '/offer'
     | '/onboard'
+    | '/onboard-v2'
     | '/pricing'
     | '/refund'
     | '/register'
@@ -399,6 +409,7 @@ export interface FileRouteTypes {
     | '/go'
     | '/offer'
     | '/onboard'
+    | '/onboard-v2'
     | '/pricing'
     | '/refund'
     | '/register'
@@ -438,6 +449,7 @@ export interface FileRouteTypes {
     | '/go'
     | '/offer'
     | '/onboard'
+    | '/onboard-v2'
     | '/pricing'
     | '/refund'
     | '/register'
@@ -478,6 +490,7 @@ export interface RootRouteChildren {
   GoRoute: typeof GoRouteWithChildren
   OfferRoute: typeof OfferRoute
   OnboardRoute: typeof OnboardRoute
+  OnboardV2Route: typeof OnboardV2Route
   PricingRoute: typeof PricingRoute
   RefundRoute: typeof RefundRoute
   RegisterRoute: typeof RegisterRoute
@@ -545,6 +558,13 @@ declare module '@tanstack/react-router' {
       path: '/onboard'
       fullPath: '/onboard'
       preLoaderRoute: typeof OnboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboard-v2': {
+      id: '/onboard-v2'
+      path: '/onboard-v2'
+      fullPath: '/onboard-v2'
+      preLoaderRoute: typeof OnboardV2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -792,6 +812,7 @@ const rootRouteChildren: RootRouteChildren = {
   GoRoute: GoRouteWithChildren,
   OfferRoute: OfferRoute,
   OnboardRoute: OnboardRoute,
+  OnboardV2Route: OnboardV2Route,
   PricingRoute: PricingRoute,
   RefundRoute: RefundRoute,
   RegisterRoute: RegisterRoute,
