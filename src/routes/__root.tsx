@@ -84,6 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#0f2a1d" },
       { name: "apple-itunes-app", content: "app-id=6792295616" },
       { name: "google-site-verification", content: "IARPiI_NaZpJ8viqH9hBQ5WQiAz-wamqi7-CaRUI7v4" },
+      { name: "facebook-domain-verification", content: "lymc1cokdy586x18egfp83r1irecsk" },
       { title: "Let's Connect — Make Friends & Beat Loneliness | Social Anxiety Support App" },
       { name: "description", content: "Make friends as an adult with guided real-world prompts. Social anxiety help and gentle nudges that help you feel less lonely, one conversation at a time." },
       { name: "author", content: "Let's Connect" },
